@@ -25,25 +25,48 @@
   @media (min-width:520px){
     .phone{height:min(92dvh,900px); border-radius:28px; box-shadow:0 30px 80px rgba(0,0,0,.6); border:1px solid #3d2f1e}
   }
-  /* ---------- barra de progresso estilo stories ---------- */
-  .progress{position:absolute; top:0; left:0; right:0; z-index:30; display:flex; gap:5px; padding:12px 12px 0}
-  .progress i{flex:1; height:4px; border-radius:4px; background:rgba(58,47,37,.18); overflow:hidden; position:relative}
-  .progress i b{position:absolute; inset:0; background:var(--dourado); transform:scaleX(0); transform-origin:left; display:block}
-  .progress i.done b{transform:scaleX(1)}
-  .progress i.now b{transform:scaleX(1)}
-  /* ---------- telas ---------- */
-  .screen{
-    position:absolute; inset:0; display:none; flex-direction:column;
-    padding:42px 22px 18px; overflow:hidden; background:var(--creme);
+  /* ---------- barra superior do app ---------- */
+  .appbar{
+    position:absolute; top:0; left:0; right:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 18px 12px;
+    background:linear-gradient(var(--creme) 72%, rgba(251,246,236,0));
   }
-  .screen.active{display:flex}
+  .appbar .brand{font-family:Georgia,"Times New Roman",serif; font-size:19px; color:var(--marrom); font-weight:700}
+  .appbar .brand span{color:var(--dourado)}
+  .day-chip{
+    font-size:12.5px; font-weight:700; color:var(--dourado);
+    background:#f7ecd4; border:1px solid #e5d9c2; border-radius:999px; padding:6px 11px; white-space:nowrap;
+  }
+  /* ---------- telas (abas) ---------- */
+  .view{
+    position:absolute; inset:0; display:none; flex-direction:column;
+    padding:58px 20px 88px; overflow-y:auto; overflow-x:hidden; background:var(--creme);
+    -webkit-overflow-scrolling:touch;
+  }
+  .view.active{display:flex}
+  .view::-webkit-scrollbar{width:0}
   .kicker{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--dourado); font-weight:700; text-align:center}
-  h1{font-family:Georgia,"Times New Roman",serif; font-size:31px; line-height:1.18; text-align:center; margin:10px 0 8px; color:var(--marrom)}
-  h2{font-family:Georgia,"Times New Roman",serif; font-size:27px; line-height:1.2; text-align:center; margin:8px 0 6px; color:var(--marrom)}
-  .sub{text-align:center; color:var(--texto-claro); font-size:16px; line-height:1.5}
+  h1{font-family:Georgia,"Times New Roman",serif; font-size:29px; line-height:1.18; text-align:center; margin:10px 0 8px; color:var(--marrom)}
+  h2{font-family:Georgia,"Times New Roman",serif; font-size:26px; line-height:1.2; text-align:center; margin:8px 0 6px; color:var(--marrom)}
+  .sub{text-align:center; color:var(--texto-claro); font-size:15.5px; line-height:1.5}
   .gold{color:var(--dourado)}
   .spacer{flex:1}
   .hint{text-align:center; font-size:12.5px; color:#a08b74; margin-top:10px}
+  .section-label{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--dourado); font-weight:700; margin:22px 0 8px}
+  /* ---------- início ---------- */
+  .greet{font-family:Georgia,"Times New Roman",serif; font-size:28px; line-height:1.25; color:var(--marrom); margin:4px 0 2px}
+  .date-line{font-size:13.5px; color:#a08b74}
+  .home-hero{margin-top:14px; border-radius:16px; overflow:hidden; box-shadow:var(--sombra)}
+  .home-hero img{display:block; width:100%; max-height:170px; object-fit:cover; object-position:center 30%}
+  .continue-card{background:#f7ecd4; border:2px solid var(--dourado); border-radius:16px; padding:14px; margin-top:14px}
+  .continue-card .lbl{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--dourado); font-weight:700}
+  .continue-card p{font-size:15px; color:var(--texto); margin:6px 0 10px}
+  .continue-card p b{color:var(--marrom)}
+  .quick-card{background:var(--branco); border-radius:16px; padding:14px; box-shadow:var(--sombra); margin-top:10px}
+  .quick-card h3{font-family:Georgia,serif; font-size:18px; color:var(--marrom); margin-bottom:4px}
+  .quick-card p{font-size:14px; line-height:1.5; color:var(--texto-claro)}
+  .quick-card .verse-mini{font-family:Georgia,serif; font-style:italic; font-size:16.5px; line-height:1.5; color:var(--marrom); margin:8px 0}
   /* ---------- botões ---------- */
   .cta{
     display:block; width:100%; border:0; cursor:pointer; text-align:center;
@@ -59,10 +82,6 @@
   }
   .audio-btn .ic{font-size:18px; line-height:1}
   .audio-btn.playing{background:var(--rosa); color:#fff}
-  /* ---------- abertura ---------- */
-  .cover-wrap{flex:1; display:flex; align-items:center; justify-content:center; min-height:0; margin:6px 0}
-  .cover-wrap img{max-height:100%; max-width:100%; object-fit:contain; border-radius:14px; box-shadow:var(--sombra)}
-  .chips-line{text-align:center; font-size:13px; letter-spacing:.08em; color:var(--dourado); font-weight:700; margin-top:4px}
   /* ---------- seletor ---------- */
   .chips{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px}
   .chips.hidden{display:none}
@@ -88,31 +107,60 @@
   .result .mini img{width:56px; height:78px; object-fit:cover; object-position:top; border-radius:8px; box-shadow:0 4px 12px rgba(43,33,24,.2)}
   .result .mini p{font-size:13px; line-height:1.4; color:var(--texto-claro)}
   .result .cta{padding:14px 20px}
-  /* ---------- passos ---------- */
-  .passo-num{
-    width:56px; height:56px; margin:10px auto 4px; border-radius:50%;
-    background:var(--dourado); color:#fff; font-family:Georgia,serif; font-size:26px;
-    display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(185,138,47,.4);
+  /* ---------- grade de momentos ---------- */
+  .moment-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+  .moment-card{
+    border:2px solid #e5d9c2; background:var(--branco); border-radius:16px; padding:14px 10px 12px;
+    cursor:pointer; text-align:center; box-shadow:0 4px 12px rgba(43,33,24,.06);
   }
-  .passo-txt{text-align:center; font-size:17px; line-height:1.55; color:var(--texto); margin-top:8px}
-  .passo-txt b{color:var(--marrom)}
-  .map-img{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; margin:10px 0}
-  .map-img img{max-height:100%; max-width:100%; object-fit:contain; border-radius:12px; box-shadow:var(--sombra); cursor:zoom-in}
-  .nota{
-    background:#f7ecd4; border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.45;
-    color:var(--texto); text-align:center; margin-top:10px;
+  .moment-card:active{transform:scale(.97)}
+  .badge{
+    width:46px; height:46px; margin:0 auto 8px; border-radius:50%;
+    background:#f7ecd4; border:2px solid var(--dourado-claro); color:var(--dourado);
+    font-family:Georgia,serif; font-size:21px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
   }
+  .moment-card .nm{display:block; font-size:14.5px; font-weight:700; color:var(--marrom); line-height:1.25}
+  .moment-card .sl{display:block; font-size:12px; color:var(--texto-claro); margin-top:2px}
+  /* ---------- listas (histórias / oração) ---------- */
+  .row-list{display:flex; flex-direction:column; gap:9px; margin-top:10px}
+  .row-item{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:var(--branco); border:2px solid #e5d9c2; border-radius:14px; padding:12px; cursor:pointer;
+  }
+  .row-item .badge{width:42px; height:42px; margin:0; font-size:19px; flex:none}
+  .row-item .tx{flex:1; min-width:0}
+  .row-item .nm{display:block; font-size:15.5px; font-weight:700; color:var(--marrom)}
+  .row-item .ds{display:block; font-size:13px; color:var(--texto-claro); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .play-mini{
+    flex:none; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer;
+    background:var(--rosa-claro); color:var(--marrom); font-size:15px;
+    display:flex; align-items:center; justify-content:center; margin-top:0; padding:0;
+  }
+  .play-mini.playing{background:var(--rosa); color:#fff}
+  /* ---------- detalhe do momento ---------- */
+  .detail-back{
+    border:0; background:transparent; cursor:pointer; color:var(--dourado);
+    font-size:15px; font-weight:700; padding:6px 0; text-align:left;
+  }
+  .detail-sec{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--dourado); font-weight:700; margin:22px 0 6px}
+  .map-img{margin:12px 0 4px}
+  .map-img img{display:block; width:100%; max-height:300px; object-fit:contain; border-radius:12px; box-shadow:var(--sombra); cursor:zoom-in; background:var(--branco)}
   .verso-card{
     background:var(--branco); border-left:5px solid var(--dourado); border-radius:12px;
-    padding:18px 16px; margin-top:14px; box-shadow:var(--sombra); text-align:center;
+    padding:18px 16px; margin-top:8px; box-shadow:var(--sombra); text-align:center;
   }
   .verso-card .ref{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--dourado); font-weight:700}
   .verso-card .txt{font-family:Georgia,serif; font-size:23px; line-height:1.4; margin-top:8px; color:var(--marrom)}
   .oracao-card{
-    background:var(--branco); border-radius:16px; padding:18px 16px; margin-top:14px;
+    background:var(--branco); border-radius:16px; padding:18px 16px; margin-top:8px;
     box-shadow:var(--sombra); text-align:center;
   }
   .oracao-card .txt{font-family:Georgia,serif; font-size:19px; line-height:1.55; color:var(--marrom); font-style:italic}
+  .historia-verso{font-family:Georgia,serif; font-style:italic; text-align:center; font-size:17px; line-height:1.5; color:var(--marrom); background:#f7ecd4; border-radius:12px; padding:12px 14px; margin-top:12px}
+  .historia-txt{flex:none; overflow:visible; background:var(--branco); border-radius:16px; padding:18px 16px; margin-top:12px; box-shadow:var(--sombra); font-size:16.5px; line-height:1.65; color:var(--texto)}
+  .historia-txt p{margin-bottom:12px}
+  .historia-txt p:last-child{margin-bottom:0}
   /* ---------- bônus ---------- */
   .bonus-block{background:var(--branco); border-radius:16px; padding:12px; margin-top:12px; box-shadow:var(--sombra)}
   .bonus-block h3{font-family:Georgia,serif; font-size:19px; color:var(--marrom); margin-bottom:4px}
@@ -121,15 +169,22 @@
   .bonus-block .thumbs img{width:50%; border-radius:10px; box-shadow:0 4px 12px rgba(43,33,24,.15); cursor:zoom-in}
   .noites{font-size:13.5px; line-height:1.7; color:var(--texto); margin-top:6px}
   .noites b{color:var(--dourado)}
-  /* ---------- fechamento ---------- */
   .fechamento-ico{font-size:52px; text-align:center; margin:8px 0 2px}
-  .disclaimer{font-size:12.5px; line-height:1.5; color:#a08b74; text-align:center; margin-top:12px}
-  /* ---------- história ---------- */
-  .app-sub{text-align:center; font-size:13px; color:#a08b74; margin-top:6px}
-  .historia-verso{font-family:Georgia,serif; font-style:italic; text-align:center; font-size:17px; line-height:1.5; color:var(--marrom); background:#f7ecd4; border-radius:12px; padding:12px 14px; margin-top:12px}
-  .historia-txt{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--branco); border-radius:16px; padding:18px 16px; margin-top:12px; box-shadow:var(--sombra); font-size:16.5px; line-height:1.65; color:var(--texto)}
-  .historia-txt p{margin-bottom:12px}
-  .historia-txt p:last-child{margin-bottom:0}
+  .disclaimer{font-size:12.5px; line-height:1.5; color:#a08b74; text-align:center; margin-top:14px}
+  /* ---------- navegação inferior ---------- */
+  .bottom-nav{
+    position:absolute; left:0; right:0; bottom:0; z-index:25;
+    display:flex; background:var(--branco); border-top:1px solid #e5d9c2;
+    padding:6px 4px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 20px rgba(43,33,24,.08);
+  }
+  .nav-tab{
+    flex:1; border:0; background:transparent; cursor:pointer; padding:4px 2px;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    color:#a08b74; font-size:11px; font-weight:700;
+  }
+  .nav-tab .ic{font-size:21px; line-height:1}
+  .nav-tab.on{color:var(--dourado)}
   /* ---------- lightbox ---------- */
   .lightbox{
     position:absolute; inset:0; z-index:50; display:none; background:rgba(23,17,12,.94);
@@ -143,26 +198,24 @@
 <body>
 <div class="phone" id="phone">
 
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="appbar">
+    <div class="brand">Salmo <span>para seu dia</span></div>
+    <div class="day-chip" id="day-chip">✦ 1º dia</div>
+  </header>
 
-  <!-- TELA 0 · ABERTURA -->
-  <section class="screen active" data-audio="audio/audio-01-boas-vindas.mp3" data-title="Abertura">
-    <p class="kicker">Salmo para seu dia</p>
-    <h1>Na hora difícil,<br>você já sabe<br><span class="gold">qual salmo ler.</span></h1>
-    <div class="cover-wrap"><img src="assets/capa.webp" alt="Capa do Mapa Visual dos Salmos para Momentos Difíceis" fetchpriority="high"></div>
-    <p class="chips-line">10 MAPAS &bull; 10 MOMENTOS &bull; 1 SALMO PARA CADA HORA DIFÍCIL</p>
-    <p class="app-sub">A experiência do Mapa Visual dos Salmos para Momentos Difíceis</p>
-    <button class="audio-btn" data-audio="audio/audio-01-boas-vindas.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir as boas-vindas</span></button>
-    <div style="height:12px"></div>
-    <button class="cta" data-go="1">Começar a usar</button>
-    <p class="hint">Toque à direita para avançar &bull; à esquerda para voltar</p>
-  </section>
+  <!-- INÍCIO -->
+  <section class="view active" id="view-inicio">
+    <p class="greet" id="greet">Bom dia.</p>
+    <p class="date-line" id="date-line"></p>
+    <div class="home-hero"><img src="assets/capa.webp" alt="Capa do Mapa Visual dos Salmos para Momentos Difíceis" fetchpriority="high"></div>
 
-  <!-- TELA 1 · SELETOR -->
-  <section class="screen" data-audio="audio/audio-02-seletor.mp3" data-title="Seletor">
-    <p class="kicker">O mapa certo para você</p>
-    <h2>Como você está<br>se sentindo agora?</h2>
-    <p class="sub">Toque no momento que descreve o que você sente.</p>
+    <div class="continue-card" id="continue-card" style="display:none">
+      <p class="lbl">Continue de onde parou</p>
+      <p><b id="continue-nome"></b></p>
+      <button class="cta" id="continue-btn" type="button" style="padding:12px 16px; font-size:16px">Continuar →</button>
+    </div>
+
+    <p class="section-label">Como você está se sentindo agora?</p>
     <div class="chips" id="chips"></div>
     <div class="result" id="result">
       <p class="para">Para este momento, o mapa é:</p>
@@ -172,80 +225,64 @@
         <img id="res-img" src="" alt="Preview do mapa">
         <p id="res-desc"></p>
       </div>
-      <button class="cta" data-go="2">Ler a história &rarr;</button>
+      <button class="cta" id="result-cta" type="button">Ler a história →</button>
     </div>
-    <button class="trocar" id="trocar" type="button">&larr; Escolher outro momento</button>
-    <div class="spacer"></div>
-    <button class="audio-btn" data-audio="audio/audio-02-seletor.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir</span></button>
+    <button class="trocar" id="trocar" type="button">← Escolher outro momento</button>
+    <button class="audio-btn" data-audio="audio/audio-02-seletor.mp3"><span class="ic">▶</span><span class="lbl">Ouvir</span></button>
     <p class="hint" id="hint-seletor">Escolha um momento acima</p>
-  </section>
 
-  <!-- TELA 2 · HISTÓRIA DO MOMENTO -->
-  <section class="screen" data-title="História">
-    <p class="kicker" id="hist-kicker">História do momento</p>
-    <h2>Uma história para<br>este momento</h2>
-    <p class="historia-verso" id="hist-verso"></p>
-    <div class="historia-txt" id="hist-texto"></div>
-    <button class="audio-btn" id="hist-audio" data-audio=""><span class="ic">&#9654;</span><span class="lbl">Ouvir a história</span></button>
-    <div style="height:12px"></div>
-    <button class="cta" id="hist-cta" data-go="3">Continuar: ver o mapa &rarr;</button>
-    <p class="hint">Toque à direita para avançar &bull; à esquerda para voltar</p>
-  </section>
-
-  <!-- TELA 3 · PASSO 1 -->
-  <section class="screen" data-audio="audio/audio-03-passo1.mp3" data-title="Passo 1">
-    <p class="kicker">Como usar &bull; 3 passos, 2 minutos</p>
-    <div class="passo-num">1</div>
-    <h2>Identifique<br>o momento</h2>
-    <p class="passo-txt">Antes de procurar qualquer salmo, <b>nomeie o que você está sentindo</b>. Ansiedade, medo, insônia, tristeza, luto — quando o sentimento tem nome, <b>o salmo certo aparece</b>.</p>
-    <div class="spacer"></div>
-    <button class="audio-btn" data-audio="audio/audio-03-passo1.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir o passo 1</span></button>
-    <p class="hint">Passo 1 de 3 &bull; toque à direita para continuar</p>
-  </section>
-
-  <!-- TELA 4 · PASSO 2 -->
-  <section class="screen" data-audio="audio/audio-04-passo2.mp3" data-title="Passo 2">
-    <p class="kicker">Como usar &bull; 3 passos, 2 minutos</p>
-    <div class="passo-num">2</div>
-    <h2>Abra o mapa certo</h2>
-    <div class="map-img"><img id="mapa23" src="assets/mapa-salmo-23.webp" alt="Mapa do Salmo 23 para a ansiedade — salmo completo, versículo-chave e oração" data-zoom="assets/mapa-salmo-23.webp"></div>
-    <p class="passo-txt">Cada mapa traz o <b>salmo completo</b>, com o <b>versículo-chave em destaque</b> e uma explicação curta do que aquele salmo diz para aquele momento.</p>
-    <p class="nota" id="nota-momento" style="display:none"></p>
-    <button class="audio-btn" data-audio="audio/audio-04-passo2.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir o passo 2</span></button>
-    <p class="hint">Toque na imagem para ampliar &bull; Passo 2 de 3</p>
-  </section>
-
-  <!-- TELA 5 · PASSO 3 -->
-  <section class="screen" data-audio="audio/audio-05-verso23.mp3" data-title="Passo 3">
-    <p class="kicker">Como usar &bull; 3 passos, 2 minutos</p>
-    <div class="passo-num">3</div>
-    <h2>Leia o salmo<br>em 2 minutos</h2>
-    <div class="verso-card">
-      <p class="ref" id="verso-ref">Versículo-chave &bull; Salmo 23:1</p>
-      <p class="txt" id="verso-txt">&ldquo;O Senhor é o meu pastor; nada me faltará.&rdquo;</p>
+    <p class="section-label">Para hoje</p>
+    <div class="quick-card" id="card-dia">
+      <h3 id="dia-titulo">História de hoje</h3>
+      <p class="verse-mini" id="dia-verso"></p>
+      <p id="dia-desc"></p>
+      <button class="audio-btn" id="dia-audio" data-audio=""><span class="ic">▶</span><span class="lbl">Ouvir a história de hoje</span></button>
+      <div style="height:10px"></div>
+      <button class="cta ghost" id="dia-btn" type="button">Ler a história →</button>
     </div>
-    <p class="passo-txt">Leia devagar, verso por verso. São <b>2 minutos</b> — sem procurar no meio dos 150 salmos, sem precisar decorar nada.</p>
-    <div class="spacer"></div>
-    <button class="audio-btn" id="verso-audio" data-audio="audio/audio-05-verso23.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir o versículo</span></button>
-    <p class="hint">Passo 3 de 3 &bull; toque à direita para a oração</p>
-  </section>
 
-  <!-- TELA 6 · PASSO 4 -->
-  <section class="screen" data-audio="audio/audio-06-oracao23.mp3" data-title="Passo 4">
-    <p class="kicker">Termine com a oração</p>
-    <div class="passo-num">4</div>
-    <h2>Oração de 1 minuto</h2>
-    <div class="oracao-card">
-      <p class="txt" id="oracao-txt">&ldquo;Senhor, meu pastor, quando a ansiedade apertar, lembra-me de que nada me falta contigo. Guia-me a águas tranquilas, refrigera a minha alma e faz-me deitar em paz. Amém.&rdquo;</p>
+    <p class="section-label">Como funciona</p>
+    <div class="quick-card">
+      <h3>3 passos, 2 minutos</h3>
+      <p><b>1.</b> Nomeie o que você sente. <b>2.</b> Abra o mapa certo. <b>3.</b> Leia o salmo e ore em 1 minuto.</p>
+      <button class="audio-btn" data-audio="audio/audio-03-passo1.mp3"><span class="ic">▶</span><span class="lbl">Ouvir o passo 1</span></button>
+      <button class="audio-btn" data-audio="audio/audio-04-passo2.mp3"><span class="ic">▶</span><span class="lbl">Ouvir o passo 2</span></button>
     </div>
-    <p class="passo-txt">Termine com a oração curta do mapa. <b>Pronto: momento nomeado, salmo lido, coração entregue.</b></p>
-    <div class="spacer"></div>
-    <button class="audio-btn" id="oracao-audio" data-audio="audio/audio-06-oracao23.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir a oração</span></button>
-    <p class="hint">Toque à direita para ver os bônus</p>
+
+    <div class="quick-card">
+      <h3>Boas-vindas</h3>
+      <p>Um devocional de apoio para a hora difícil. Toque e ouça.</p>
+      <button class="audio-btn" data-audio="audio/audio-01-boas-vindas.mp3"><span class="ic">▶</span><span class="lbl">Ouvir as boas-vindas</span></button>
+    </div>
+    <p class="disclaimer">Textos bíblicos: Almeida Revista e Corrigida (ARC). Música de fundo: “Meditation Impromptu”, de Kevin MacLeod (CC-BY).</p>
   </section>
 
-  <!-- TELA 7 · BÔNUS -->
-  <section class="screen" data-audio="audio/audio-07-bonus.mp3" data-title="Bônus">
+  <!-- MOMENTOS -->
+  <section class="view" id="view-momentos">
+    <p class="kicker">Os 10 momentos</p>
+    <h2>Escolha o momento<br>e abra o mapa</h2>
+    <p class="sub">Cada momento tem o salmo certo, a história, o versículo e a oração — tudo com áudio.</p>
+    <div class="moment-grid" id="moment-grid"></div>
+  </section>
+
+  <!-- HISTÓRIAS -->
+  <section class="view" id="view-historias">
+    <p class="kicker">Histórias com áudio</p>
+    <h2>Uma história para<br>cada momento</h2>
+    <p class="sub">Narração calma com piano suave. Toque para ouvir, ou abra para ler.</p>
+    <div class="row-list" id="story-list"></div>
+  </section>
+
+  <!-- ORAÇÃO -->
+  <section class="view" id="view-oracao">
+    <p class="kicker">Oração de 1 minuto</p>
+    <h2>Ore o salmo<br>do momento</h2>
+    <p class="sub">As 10 orações, uma para cada momento — todas com áudio.</p>
+    <div class="row-list" id="prayer-list"></div>
+  </section>
+
+  <!-- BÔNUS -->
+  <section class="view" id="view-bonus">
     <p class="kicker">Você ainda leva 2 bônus</p>
     <h2>Para usar todo dia</h2>
     <div class="bonus-block">
@@ -255,34 +292,58 @@
         <img src="assets/mapa-bolso.webp" alt="Mapa de bolso com os 10 momentos" data-zoom="assets/mapa-bolso.webp" loading="lazy">
         <img src="assets/sete-noites.webp" alt="7 noites de oração da madrugada" data-zoom="assets/sete-noites.webp" loading="lazy">
       </div>
-      <p class="noites"><b>7 noites de oração:</b> 1 Ansiedade (Sl 23) &bull; 2 Medo (Sl 91) &bull; 3 Insônia (Sl 4) &bull; 4 Tristeza (Sl 42) &bull; 5 Luto (Sl 34) &bull; 6 Angústia (Sl 46) &bull; 7 Desânimo (Sl 27)</p>
+      <p class="noites"><b>7 noites de oração:</b> 1 Ansiedade (Sl 23) • 2 Medo (Sl 91) • 3 Insônia (Sl 4) • 4 Tristeza (Sl 42) • 5 Luto (Sl 34) • 6 Angústia (Sl 46) • 7 Desânimo (Sl 27)</p>
     </div>
-    <div class="spacer"></div>
-    <button class="audio-btn" data-audio="audio/audio-07-bonus.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir sobre os bônus</span></button>
-    <p class="hint">Toque nas imagens para ampliar</p>
+    <button class="audio-btn" data-audio="audio/audio-07-bonus.mp3"><span class="ic">▶</span><span class="lbl">Ouvir sobre os bônus</span></button>
+    <p class="section-label">Para guardar</p>
+    <div class="quick-card">
+      <div class="fechamento-ico">✦</div>
+      <h3 style="text-align:center">Guarde no celular</h3>
+      <p style="text-align:center">O PDF completo está com você: <b>10 mapas, 10 momentos, 1 salmo para cada hora difícil</b>. Imprima o mapa de bolso, deixe na cabeceira — e na próxima madrugada difícil, você já sabe qual salmo ler.</p>
+      <button class="audio-btn" data-audio="audio/audio-08-fechamento.mp3"><span class="ic">▶</span><span class="lbl">Ouvir o encerramento</span></button>
+    </div>
+    <p class="disclaimer">Um devocional de apoio para a hora difícil — não substitui acompanhamento médico ou psicológico. Textos bíblicos: Almeida Revista e Corrigida (ARC). Música de fundo: “Meditation Impromptu”, de Kevin MacLeod (CC-BY).</p>
   </section>
 
-  <!-- TELA 8 · FECHAMENTO -->
-  <section class="screen" data-audio="audio/audio-08-fechamento.mp3" data-title="Fechamento">
-    <p class="kicker">O mapa é seu</p>
-    <div class="fechamento-ico">&#10022;</div>
-    <h2>Guarde no celular</h2>
-    <p class="passo-txt">O PDF completo está com você: <b>10 mapas, 10 momentos, 1 salmo para cada hora difícil</b>. Imprima o mapa de bolso, deixe na cabeceira — e na próxima madrugada difícil, você já sabe qual salmo ler.</p>
-    <div class="spacer"></div>
-    <button class="audio-btn" data-audio="audio/audio-08-fechamento.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir o encerramento</span></button>
-    <div style="height:12px"></div>
-    <button class="cta" data-go="0">Voltar ao início</button>
-    <p class="disclaimer">Um devocional de apoio para a hora difícil — não substitui acompanhamento médico ou psicológico. Textos bíblicos: Almeida Revista e Corrigida (ARC). Música de fundo: &ldquo;Meditation Impromptu&rdquo;, de Kevin MacLeod (CC-BY).</p>
+  <!-- DETALHE DO MOMENTO -->
+  <section class="view" id="view-detalhe">
+    <button class="detail-back" id="detail-back" type="button">← Voltar</button>
+    <p class="kicker" id="det-kicker">Momento</p>
+    <h2 id="det-titulo"></h2>
+    <div class="map-img"><img id="det-img" src="" alt="Mapa do momento" data-zoom=""></div>
+    <p class="detail-sec">História</p>
+    <p class="historia-verso" id="det-verso"></p>
+    <div class="historia-txt" id="det-texto"></div>
+    <button class="audio-btn" id="det-audio-historia" data-audio=""><span class="ic">▶</span><span class="lbl">Ouvir a história</span></button>
+    <p class="detail-sec">Versículo-chave</p>
+    <div class="verso-card">
+      <p class="ref" id="det-verso-ref"></p>
+      <p class="txt" id="det-verso-txt"></p>
+    </div>
+    <button class="audio-btn" id="det-audio-verso" data-audio=""><span class="ic">▶</span><span class="lbl">Ouvir o versículo</span></button>
+    <p class="detail-sec">Oração de 1 minuto</p>
+    <div class="oracao-card">
+      <p class="txt" id="det-oracao-txt"></p>
+    </div>
+    <button class="audio-btn" id="det-audio-oracao" data-audio=""><span class="ic">▶</span><span class="lbl">Ouvir a oração</span></button>
+    <div style="height:8px"></div>
   </section>
 
-  <div class="lightbox" id="lightbox"><span>&times;</span><img id="lightbox-img" src="" alt="Imagem ampliada"></div>
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-tab on" data-view="inicio" type="button"><span class="ic">⌂</span>Início</button>
+    <button class="nav-tab" data-view="momentos" type="button"><span class="ic">✦</span>Momentos</button>
+    <button class="nav-tab" data-view="historias" type="button"><span class="ic">❝</span>Histórias</button>
+    <button class="nav-tab" data-view="oracao" type="button"><span class="ic">✝</span>Oração</button>
+    <button class="nav-tab" data-view="bonus" type="button"><span class="ic">★</span>Bônus</button>
+  </nav>
+
+  <div class="lightbox" id="lightbox"><span>×</span><img id="lightbox-img" src="" alt="Imagem ampliada"></div>
   <audio id="player" preload="none"></audio>
 </div>
 
 <script>
 (function(){
   "use strict";
-  /* Dados reais do PDF — índice pág. 2 (nada inventado) */
   var MOMENTOS = [
     {m:"Ansiedade", salmo:23, ref:"Salmo 23:1", verso:"\u201CO Senhor \u00E9 o meu pastor; nada me faltar\u00E1.\u201D", img:"assets/mapa-salmo-23.webp", desc:"Mapa 1 de 10 — o salmo completo, o vers\u00EDculo-chave em destaque e a ora\u00E7\u00E3o de 1 minuto.", historia:"Davi conhecia o medo de perto. Antes de ser rei, ele era pastor — e pastor não dorme tranquilo quando o rebanho está no vale. Ele sabia o que era contar as ovelhas na escuridão e ouvir cada barulho da noite. Foi ali, entre o pasto e o vale da sombra, que ele escreveu: \"O Senhor é o meu pastor; nada me faltará\", Salmo 23, versículo 1. Davi não disse que o vale sumiria. Ele disse quem caminha com ele no vale. A ansiedade quer que você carregue tudo sozinho, como se o amanhã dependesse só de você. O salmo troca o peso de lugar: há um Pastor, e você é ovelha cuidada. Quando a cabeça acelerar, leia devagar: pasto verde, água tranquila, mesa preparada. Respire. Nada te falta — não porque tudo se resolveu, mas porque Ele está contigo.", audioHistoria:"audio/historia-01-ansiedade.mp3", oracao:"Senhor, meu pastor, quando a ansiedade apertar, lembra-me de que nada me falta contigo. Guia-me a águas tranquilas, refrigera a minha alma e faz-me deitar em paz. Amém.", audioVerso:"audio/audio-05-verso23.mp3", audioOracao:"audio/audio-06-oracao23.mp3"},
     {m:"Medo", salmo:91, ref:"Salmo 91:1", verso:"\u201CAquele que habita no esconderijo do Alt\u00EDssimo, \u00E0 sombra do Onipotente descansar\u00E1.\u201D", img:"assets/mapa-salmo-91.webp", desc:"Mapa 2 de 10 — o salmo do esconderijo: ref\u00FAgio e fortaleza.", historia:"O medo tem uma pergunta que não cala: e se acontecer o pior? O Salmo 91 não responde discutindo probabilidades. Ele abre uma porta: \"Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará\", Salmo 91, versículo 1. Habitar — não visitar, não passar correndo. É morar. A imagem que o salmo guarda é a das asas: \"Ele te cobrirá com as suas penas, e debaixo das suas asas estarás seguro\". Um passarinho no ninho não entende a tempestade lá fora, mas conhece o calor de quem o cobre. O medo pode bater à porta, mas há um esconderijo com o seu nome. Hoje, em vez de imaginar o pior, imagine as asas. Você não precisa ser forte o bastante para o medo. Precisa só se esconder no lugar certo — e descansar.", audioHistoria:"audio/historia-02-medo.mp3", oracao:"Altíssimo, meu refúgio e fortaleza: debaixo das tuas asas eu me escondo agora. O medo pode bater à porta, mas não entra sem a tua permissão. Em ti eu confio. Amém.", audioVerso:"audio/verso-02-medo.mp3", audioOracao:"audio/oracao-02-medo.mp3"},
@@ -296,15 +357,48 @@
     {m:"Preocupa\u00E7\u00E3o com o futuro", salmo:37, ref:"Salmo 37:5", verso:"\u201CEntrega o teu caminho ao Senhor; confia nele, e ele tudo far\u00E1.\u201D", img:"assets/mapa-salmo-37.webp", desc:"Mapa 10 de 10 — entrega, confia, descansa.", historia:"O Salmo 37 é para quem tenta resolver o amanhã hoje — e se esgota no processo. A primeira ordem dele é soltar: não se indignar, não ter inveja de quem parece prosperar no caminho errado. E então vêm os três verbos que carregam o salmo inteiro: \"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará\", Salmo 37, versículo 5. Entregar não é desistir — é trocar o controle pelo cuidado. \"Descansa no Senhor e espera nele\", diz o salmo. O futuro não se resolve na pressa; ele se entrega, dia a dia, nas mãos de quem já conhece os seus dias. Hoje, pegue a preocupação que você carrega desde que acordou e entregue: o caminho, o amanhã, o que você não controla. Confie. Descanse. Ele tudo fará — no tempo dele, do jeito dele. E o futuro de quem confia será de paz.", audioHistoria:"audio/historia-10-preocupacao.mp3", oracao:"Senhor, entrego-te o meu caminho e o meu amanhã. Descanso em ti, espero em ti e confio: tu o farás. Livra-me da pressa de resolver o que só o tempo e a tua mão resolvem. Amém.", audioVerso:"audio/verso-10-preocupacao.mp3", audioOracao:"audio/oracao-10-preocupacao.mp3"}
   ];
 
-  var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
-  var progress = document.getElementById("progress");
   var player = document.getElementById("player");
-  var current = 0, selected = null, currentAudioSrc = null;
+  var currentAudioSrc = null, selected = null, selectedIdx = null, lastTab = "inicio";
 
-  screens.forEach(function(){ var i=document.createElement("i"); i.innerHTML="<b></b>"; progress.appendChild(i); });
-  var bars = Array.prototype.slice.call(progress.querySelectorAll("i"));
+  /* ---------- dias de uso (localStorage, só neste aparelho) ---------- */
+  var LS_DAYS = "spd_dias", LS_LAST = "spd_ultimo_momento";
+  function todayKey(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  var days = {};
+  try { days = JSON.parse(localStorage.getItem(LS_DAYS) || "{}") || {}; } catch(e){ days = {}; }
+  days[todayKey()] = 1;
+  try { localStorage.setItem(LS_DAYS, JSON.stringify(days)); } catch(e){}
+  var dayCount = Object.keys(days).length;
+  document.getElementById("day-chip").textContent = dayCount === 1 ? "✦ 1º dia" : "✦ " + dayCount + " dias";
 
-  /* Seletor: montar os 10 chips */
+  /* ---------- saudação e data ---------- */
+  var hh = new Date().getHours();
+  document.getElementById("greet").textContent = hh < 12 ? "Bom dia." : (hh < 18 ? "Boa tarde." : "Boa noite.");
+  var dl = new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  document.getElementById("date-line").textContent = dl.charAt(0).toUpperCase() + dl.slice(1);
+
+  /* ---------- história / versículo do dia ---------- */
+  var yearStart = new Date(new Date().getFullYear(), 0, 0);
+  var dayOfYear = Math.floor((new Date() - yearStart) / 86400000);
+  var todayIdx = dayOfYear % MOMENTOS.length;
+  (function(){
+    var it = MOMENTOS[todayIdx];
+    document.getElementById("dia-titulo").textContent = "História de hoje • " + it.m;
+    document.getElementById("dia-verso").textContent = it.verso;
+    document.getElementById("dia-desc").textContent = "Salmo " + it.salmo + " — " + it.desc;
+    document.getElementById("dia-audio").setAttribute("data-audio", it.audioHistoria);
+    document.getElementById("dia-btn").setAttribute("data-momento", todayIdx);
+  })();
+
+  /* ---------- continuar de onde parou ---------- */
+  var lastIdx = null;
+  try { var rawLast = localStorage.getItem(LS_LAST); if (rawLast !== null) lastIdx = parseInt(rawLast, 10); } catch(e){}
+  if (lastIdx !== null && MOMENTOS[lastIdx]){
+    document.getElementById("continue-nome").textContent = MOMENTOS[lastIdx].m + " — Salmo " + MOMENTOS[lastIdx].salmo;
+    document.getElementById("continue-btn").setAttribute("data-momento", lastIdx);
+    document.getElementById("continue-card").style.display = "block";
+  }
+
+  /* ---------- seletor (Início) ---------- */
   var chipsBox = document.getElementById("chips");
   MOMENTOS.forEach(function(it, idx){
     var b = document.createElement("button");
@@ -312,24 +406,20 @@
     b.addEventListener("click", function(e){ e.stopPropagation(); selectMoment(idx, b); });
     chipsBox.appendChild(b);
   });
-
   function selectMoment(idx, btn){
-    selected = MOMENTOS[idx];
+    selected = MOMENTOS[idx]; selectedIdx = idx;
     Array.prototype.forEach.call(chipsBox.children, function(c){ c.classList.remove("sel"); });
     btn.classList.add("sel");
-    document.getElementById("res-salmo").textContent = "Salmo " + selected.salmo + "  \u2022  " + selected.ref;
+    document.getElementById("res-salmo").textContent = "Salmo " + selected.salmo + "  •  " + selected.ref;
     document.getElementById("res-verso").textContent = selected.verso;
     document.getElementById("res-img").src = selected.img;
     document.getElementById("res-desc").textContent = selected.desc;
     document.getElementById("result").classList.add("show");
+    document.getElementById("result-cta").setAttribute("data-momento", idx);
     chipsBox.classList.add("hidden");
     document.getElementById("trocar").classList.add("show");
     document.getElementById("hint-seletor").textContent = "Toque em Ler a história para ouvir a história do momento";
-    var nota = document.getElementById("nota-momento");
-    nota.style.display = "block";
-    nota.textContent = "Voc\u00EA escolheu " + selected.m + " \u2014 Salmo " + selected.salmo + ". Aqui, o exemplo \u00E9 o Salmo 23. O seu mapa funciona do mesmo jeito.";
   }
-
   document.getElementById("trocar").addEventListener("click", function(e){
     e.stopPropagation();
     chipsBox.classList.remove("hidden");
@@ -339,131 +429,137 @@
     Array.prototype.forEach.call(chipsBox.children, function(c){ c.classList.remove("sel"); });
   });
 
-  /* História do momento selecionado */
-  function renderStory(){
-    var k = document.getElementById("hist-kicker"),
-        v = document.getElementById("hist-verso"),
-        h = document.getElementById("hist-texto"),
-        btn = document.getElementById("hist-audio"),
-        cta = document.getElementById("hist-cta");
-    if (!selected){
-      k.textContent = "História do momento";
-      v.textContent = "";
-      h.innerHTML = "<p>Volte ao seletor e toque no que você está sentindo agora — cada momento tem a sua história, com o versículo-chave e uma narração calma com piano suave.</p>";
-      btn.style.display = "none";
-      cta.textContent = "\u2190 Escolher o momento";
-      cta.setAttribute("data-go", "1");
-      return;
-    }
-    k.textContent = "História \u2022 " + selected.m + " \u2014 Salmo " + selected.salmo;
-    v.textContent = selected.ref + " — " + selected.verso;
-    var frases = selected.historia.match(/[^.!?]+[.!?]+["\u201D]?/g) || [selected.historia];
+  /* ---------- grade de momentos ---------- */
+  var grid = document.getElementById("moment-grid");
+  MOMENTOS.forEach(function(it, idx){
+    var c = document.createElement("button");
+    c.className = "moment-card"; c.type = "button";
+    c.setAttribute("data-momento", idx);
+    c.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="nm">' + it.m + '</span><span class="sl">Salmo ' + it.salmo + '</span>';
+    grid.appendChild(c);
+  });
+
+  /* ---------- listas: histórias e orações ---------- */
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  var storyList = document.getElementById("story-list");
+  MOMENTOS.forEach(function(it, idx){
+    var r = document.createElement("div");
+    r.className = "row-item"; r.setAttribute("data-momento", idx);
+    r.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">História • Salmo ' + it.salmo + ' • ~1 min</span></span><button class="play-mini audio-btn" type="button" data-audio="' + it.audioHistoria + '"><span class="ic">▶</span></button>';
+    storyList.appendChild(r);
+  });
+  var prayerList = document.getElementById("prayer-list");
+  MOMENTOS.forEach(function(it, idx){
+    var r = document.createElement("div");
+    r.className = "row-item"; r.setAttribute("data-momento", idx);
+    r.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">Oração • Salmo ' + it.salmo + ' — ' + esc(it.oracao.slice(0, 42)) + '…</span></span><button class="play-mini audio-btn" type="button" data-audio="' + it.audioOracao + '"><span class="ic">▶</span></button>';
+    prayerList.appendChild(r);
+  });
+
+  /* ---------- detalhe do momento ---------- */
+  function storyParas(historia){
+    var frases = historia.match(/[^.!?]+[.!?]+["”]?/g) || [historia];
     var paras = [];
     for (var i = 0; i < frases.length; i += 2){ paras.push(frases.slice(i, i + 2).join(" ")); }
-    h.innerHTML = paras.map(function(p){ return "<p>" + p + "</p>"; }).join("");
-    btn.style.display = "flex";
-    btn.setAttribute("data-audio", selected.audioHistoria);
-    cta.textContent = "Continuar: ver o mapa \u2192";
-    cta.setAttribute("data-go", "3");
+    return paras.map(function(p){ return "<p>" + p + "</p>"; }).join("");
   }
-
-  /* Versículo e oração do momento selecionado (sem escolher, o exemplo é o Salmo 23) */
-  function renderVerse(){
-    var it = selected || MOMENTOS[0];
-    document.getElementById("verso-ref").textContent = "Versículo-chave \u2022 " + it.ref;
-    document.getElementById("verso-txt").textContent = it.verso;
-    document.getElementById("verso-audio").setAttribute("data-audio", it.audioVerso);
+  function renderDetail(idx){
+    var it = MOMENTOS[idx];
+    document.getElementById("det-kicker").textContent = "Momento • Salmo " + it.salmo;
+    document.getElementById("det-titulo").textContent = it.m;
+    var img = document.getElementById("det-img");
+    img.src = it.img; img.setAttribute("data-zoom", it.img);
+    img.alt = "Mapa do Salmo " + it.salmo + " para " + it.m;
+    document.getElementById("det-verso").textContent = it.ref + " — " + it.verso;
+    document.getElementById("det-texto").innerHTML = storyParas(it.historia);
+    document.getElementById("det-audio-historia").setAttribute("data-audio", it.audioHistoria);
+    document.getElementById("det-verso-ref").textContent = "Versículo-chave • " + it.ref;
+    document.getElementById("det-verso-txt").textContent = it.verso;
+    document.getElementById("det-audio-verso").setAttribute("data-audio", it.audioVerso);
+    document.getElementById("det-oracao-txt").textContent = "“" + it.oracao + "”";
+    document.getElementById("det-audio-oracao").setAttribute("data-audio", it.audioOracao);
+    try { localStorage.setItem(LS_LAST, String(idx)); } catch(e){}
   }
-  function renderPrayer(){
-    var it = selected || MOMENTOS[0];
-    document.getElementById("oracao-txt").textContent = "\u201C" + it.oracao + "\u201D";
-    document.getElementById("oracao-audio").setAttribute("data-audio", it.audioOracao);
-  }
-
-  /* Navegação */
-  function show(n){
-    n = Math.max(0, Math.min(screens.length - 1, n));
-    stopAudio();
-    screens[current].classList.remove("active");
-    current = n;
-    screens[current].classList.add("active");
-    if (current === 2) renderStory();
-    if (current === 5) renderVerse();
-    if (current === 6) renderPrayer();
-    bars.forEach(function(b, i){ b.classList.toggle("done", i < current); b.classList.toggle("now", i === current); });
-    window.scrollTo(0, 0);
-  }
-  function next(){ if (current < screens.length - 1) show(current + 1); }
-  function prev(){ if (current > 0) show(current - 1); }
-
-  document.querySelectorAll("[data-go]").forEach(function(b){
-    b.addEventListener("click", function(e){ e.stopPropagation(); show(parseInt(b.getAttribute("data-go"), 10)); });
-  });
-
-  /* Toque na tela: esquerda volta, direita avança — exceto em botões, chips e imagens (que têm ação própria) */
-  screens.forEach(function(sc){
-    sc.addEventListener("click", function(e){
-      if (e.target.closest("button, a, img, input, .chip, .historia-txt")) return;
-      var r = phone.getBoundingClientRect();
-      if (e.clientX - r.left < r.width * 0.28) prev(); else next();
-    });
-  });
-
-  /* Swipe */
-  var phone = document.getElementById("phone"), sx = null, sy = null;
-  phone.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
-  phone.addEventListener("touchend", function(e){
-    if (sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){
-      if (dx < 0) next(); else prev();
+  function openMoment(idx, scrollTo){
+    selected = MOMENTOS[idx]; selectedIdx = idx;
+    renderDetail(idx);
+    showView("detalhe", true);
+    var v = document.getElementById("view-detalhe");
+    if (scrollTo === "oracao"){
+      var el = document.getElementById("det-audio-oracao");
+      if (el) el.scrollIntoView({block:"center"});
+    } else {
+      v.scrollTop = 0;
     }
-    sx = sy = null;
-  }, {passive:true});
+  }
 
-  /* Áudio — um player só, toca só após toque do usuário */
+  /* ---------- navegação por abas ---------- */
+  var viewEls = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".view"), function(v){ viewEls[v.id.replace("view-","")] = v; });
+  function showView(name, keepNav){
+    stopAudio();
+    Object.keys(viewEls).forEach(function(k){ viewEls[k].classList.remove("active"); });
+    viewEls[name].classList.add("active");
+    viewEls[name].scrollTop = 0;
+    if (!keepNav){
+      lastTab = name;
+      document.querySelectorAll(".nav-tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-view") === name); });
+    }
+  }
+
+  /* ---------- áudio (delegação: cobre botões estáticos e dinâmicos) ---------- */
   function stopAudio(){
     if (!player.paused) player.pause();
     player.removeAttribute("src"); player.load();
     currentAudioSrc = null;
     document.querySelectorAll(".audio-btn").forEach(function(b){
       b.classList.remove("playing");
-      b.querySelector(".ic").innerHTML = "&#9654;";
+      var ic = b.querySelector(".ic"); if (ic) ic.innerHTML = "▶";
     });
   }
-  document.querySelectorAll(".audio-btn").forEach(function(btn){
-    btn.addEventListener("click", function(e){
-      e.stopPropagation();
-      var src = btn.getAttribute("data-audio");
-      if (currentAudioSrc === src && !player.paused){
-        player.pause();
-        btn.classList.remove("playing");
-        btn.querySelector(".ic").innerHTML = "&#9654;";
-        return;
-      }
-      stopAudio();
-      currentAudioSrc = src;
-      player.src = src;
-      player.play().then(function(){
-        btn.classList.add("playing");
-        btn.querySelector(".ic").innerHTML = "&#10074;&#10074;";
-      }).catch(function(){ stopAudio(); });
-    });
-  });
+  function toggleAudio(btn){
+    var src = btn.getAttribute("data-audio");
+    if (!src) return;
+    if (currentAudioSrc === src && !player.paused){
+      player.pause();
+      btn.classList.remove("playing");
+      btn.querySelector(".ic").innerHTML = "▶";
+      return;
+    }
+    stopAudio();
+    currentAudioSrc = src;
+    player.src = src;
+    player.play().then(function(){
+      btn.classList.add("playing");
+      btn.querySelector(".ic").innerHTML = "❚❚";
+    }).catch(function(){ stopAudio(); });
+  }
   player.addEventListener("ended", stopAudio);
 
-  /* Lightbox (ampliar mapas) */
-  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightbox-img");
-  document.querySelectorAll("[data-zoom]").forEach(function(img){
-    img.addEventListener("click", function(e){
-      e.stopPropagation();
-      lbImg.src = img.getAttribute("data-zoom");
-      lb.classList.add("show");
-    });
+  /* ---------- cliques (delegação) ---------- */
+  document.addEventListener("click", function(e){
+    var ab = e.target.closest(".audio-btn");
+    if (ab){ e.stopPropagation(); toggleAudio(ab); return; }
+    var zm = e.target.closest("[data-zoom]");
+    if (zm){ e.stopPropagation(); openLightbox(zm.getAttribute("data-zoom")); return; }
+    var tab = e.target.closest(".nav-tab");
+    if (tab){ showView(tab.getAttribute("data-view")); return; }
+    if (e.target.closest("#detail-back")){ showView(lastTab); return; }
+    var mo = e.target.closest("[data-momento]");
+    if (mo){
+      var idx = parseInt(mo.getAttribute("data-momento"), 10);
+      var fromPrayer = !!mo.closest("#prayer-list");
+      openMoment(idx, fromPrayer ? "oracao" : null);
+      return;
+    }
   });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightbox-img");
+  function openLightbox(src){ lbImg.src = src; lb.classList.add("show"); }
   lb.addEventListener("click", function(){ lb.classList.remove("show"); lbImg.removeAttribute("src"); });
 
-  show(0);
+  showView("inicio");
 })();
 </script>
 </body>
