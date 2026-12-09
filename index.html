@@ -103,6 +103,15 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
   /* Fechamento */
   .fecho{background:linear-gradient(180deg,#f3ead2,#fbf6ea);text-align:center}
   .fecho p.lead{font-family:Georgia,serif;font-size:24px;color:#2b2013;margin-bottom:22px}
+  /* Demonstração */
+  .demo-link{display:block;text-align:center;margin-top:12px;color:#8a6d2f;font-weight:700;text-decoration:none;font-size:16px}
+  .demo{background:#fffdf7;color:#2f2519;border:2px solid #8a6d2f;border-radius:14px;padding:26px 22px;margin-top:22px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+  .demo h3{font-size:22px;margin-bottom:8px}
+  .demo p{color:#5b4c36;margin-bottom:14px}
+  .demo .passos{display:grid;gap:10px;margin:0 0 18px;text-align:left}
+  .demo .passos div{background:#f7f1e3;border:1px solid #e3d5b8;border-radius:10px;padding:12px 14px;font-size:15px}
+  .demo .passos strong{display:inline-block;background:#8a6d2f;color:#fdf8ec;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;margin-right:8px;font-size:15px}
+  .demo .micro{margin-top:12px}
   /* Rodapé */
   footer{background:#2b2013;color:#b3a488;font-size:13px;text-align:center;padding:28px 20px;line-height:1.7}
   footer strong{color:#e9dcc0}
@@ -113,6 +122,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
     .blocos{grid-template-columns:1fr 1fr}
     .bonus{grid-template-columns:1fr 1fr}
     .cta{font-size:21px}
+    .demo .passos{grid-template-columns:1fr 1fr 1fr}
   }
 </style>
 </head>
@@ -133,31 +143,32 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
     <p class="deslize">← Deslize para ver →</p>
     <div class="carrossel">
       <figure>
-        <img src="assets/carrossel-salmo23.webp" alt="Mapa 1 de 10: Ansiedade — Salmo 23, com o salmo completo, versículo-chave e oração de 1 minuto" width="1241" height="1754" loading="lazy" decoding="async">
+        <img src="assets/ilustracao-salmo23-s.webp" alt="Ilustração em aquarela: Ansiedade — Salmo 23" width="480" height="640" loading="lazy" decoding="async">
         <figcaption><strong>Salmo 23</strong>Ansiedade</figcaption>
       </figure>
       <figure>
-        <img src="assets/carrossel-salmo91.webp" alt="Mapa 2 de 10: Medo — Salmo 91, com o salmo completo, versículo-chave e oração de 1 minuto" width="1241" height="1754" loading="lazy" decoding="async">
+        <img src="assets/ilustracao-salmo91-s.webp" alt="Ilustração em aquarela: Medo — Salmo 91" width="480" height="640" loading="lazy" decoding="async">
         <figcaption><strong>Salmo 91</strong>Medo</figcaption>
       </figure>
       <figure>
-        <img src="assets/carrossel-salmo46.webp" alt="Mapa 6 de 10: Angústia — Salmo 46, com o salmo completo, versículo-chave e oração de 1 minuto" width="1241" height="1754" loading="lazy" decoding="async">
+        <img src="assets/ilustracao-salmo46-s.webp" alt="Ilustração em aquarela: Angústia — Salmo 46" width="480" height="640" loading="lazy" decoding="async">
         <figcaption><strong>Salmo 46</strong>Angústia</figcaption>
       </figure>
       <figure>
-        <img src="assets/carrossel-salmo27.webp" alt="Mapa 7 de 10: Desânimo — Salmo 27, com o salmo completo, versículo-chave e oração de 1 minuto" width="1241" height="1754" loading="lazy" decoding="async">
+        <img src="assets/ilustracao-salmo27-s.webp" alt="Ilustração em aquarela: Desânimo — Salmo 27" width="480" height="640" loading="lazy" decoding="async">
         <figcaption><strong>Salmo 27</strong>Desânimo</figcaption>
       </figure>
       <figure>
-        <img src="assets/carrossel-salmo34.webp" alt="Mapa 5 de 10: Luto — Salmo 34, com o salmo completo, versículo-chave e oração de 1 minuto" width="1241" height="1754" loading="lazy" decoding="async">
+        <img src="assets/ilustracao-salmo34-s.webp" alt="Ilustração em aquarela: Luto — Salmo 34" width="480" height="640" loading="lazy" decoding="async">
         <figcaption><strong>Salmo 34</strong>Luto</figcaption>
       </figure>
       <figure>
-        <img src="assets/carrossel-salmo42.webp" alt="Mapa 4 de 10: Tristeza — Salmo 42, com o salmo completo, versículo-chave e oração de 1 minuto" width="1241" height="1754" loading="lazy" decoding="async">
+        <img src="assets/ilustracao-salmo42-s.webp" alt="Ilustração em aquarela: Tristeza — Salmo 42" width="480" height="640" loading="lazy" decoding="async">
         <figcaption><strong>Salmo 42</strong>Tristeza</figcaption>
       </figure>
     </div>
     <a class="cta-sec" href="#caminho">Ver como funciona ↓</a>
+    <a class="demo-link" href="#demonstracao">🎧 Ou veja a demonstração com áudio →</a>
   </div>
 </header>
 
@@ -175,8 +186,8 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
   <div class="wrap">
     <h2>Do primeiro salmo à última oração: o salmo certo para cada momento difícil, sem procurar no meio dos 150.</h2>
     <figure class="preview-grande">
-      <img src="assets/preview-mapa-salmo139.webp" alt="Mapa 9 de 10: Solidão — Salmo 139, com o salmo completo, versículo-chave e oração de 1 minuto" width="1241" height="1754" loading="lazy" decoding="async">
-      <figcaption>Assim é cada mapa: o salmo completo, o versículo-chave em destaque e a oração de 1 minuto.</figcaption>
+      <img src="assets/ilustracao-salmo139.webp" alt="Ilustração em aquarela: Solidão — Salmo 139" width="720" height="960" loading="lazy" decoding="async">
+      <figcaption>Solidão — Salmo 139, em ilustração. Cada mapa traz o salmo completo, o versículo-chave e a oração de 1 minuto.</figcaption>
     </figure>
     <p>O Mapa Visual dos Salmos são resumos visuais de cada momento difícil — ansiedade, medo, insônia, tristeza, luto — com o salmo completo, o versículo-chave em destaque e uma explicação curta do que aquele salmo diz para aquele momento.</p>
     <p>Com ele, você se dedica ao momento difícil com calma, equipado com um guia simples para encontrar o salmo certo: você sente o momento, abre o mapa daquele momento e lê em 2 minutos — sem precisar decorar nada.</p>
@@ -202,7 +213,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
             <li>Oração de 1 minuto</li>
           </ul>
         </div>
-        <figure><img src="assets/carrossel-salmo23.webp" alt="Mapa 1 de 10: Ansiedade — Salmo 23, com o salmo completo e o versículo-chave em destaque" width="1241" height="1754" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/ilustracao-salmo23.webp" alt="Ilustração em aquarela: Ansiedade — Salmo 23" width="720" height="960" loading="lazy" decoding="async"></figure>
       </article>
       <article class="bloco">
         <div class="txt">
@@ -214,7 +225,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
             <li>O versículo-chave de cada um</li>
           </ul>
         </div>
-        <figure><img src="assets/indice-como-usar.webp" alt="Como usar o mapa em 3 passos e o índice com os 10 momentos, cada um com o seu salmo e versículo-chave" width="1241" height="1754" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/ilustracao-salmo91.webp" alt="Ilustração em aquarela: Medo — Salmo 91" width="720" height="960" loading="lazy" decoding="async"></figure>
       </article>
       <article class="bloco">
         <div class="txt">
@@ -226,7 +237,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
             <li>Para abrir em 5 segundos</li>
           </ul>
         </div>
-        <figure><img src="assets/mapa-bolso.webp" alt="Mapa de bolso: os 10 momentos numa única página, para imprimir ou deixar no celular" width="1241" height="1754" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/ilustracao-mapa-bolso.webp" alt="Ilustração em aquarela: Mapa de bolso com os 10 momentos" width="720" height="960" loading="lazy" decoding="async"></figure>
       </article>
       <article class="bloco">
         <div class="txt">
@@ -238,7 +249,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
             <li>Para começar hoje</li>
           </ul>
         </div>
-        <figure><img src="assets/sete-noites.webp" alt="7 dias de oração da madrugada: um salmo por noite, com a oração curta" width="1241" height="1754" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/ilustracao-sete-noites.webp" alt="Ilustração em aquarela: 7 noites de oração — sete cartões de noite" width="720" height="960" loading="lazy" decoding="async"></figure>
       </article>
     </div>
     <h3 class="centro" style="font-size:22px;margin:36px 0 4px">Os 10 mapas, um para cada momento</h3>
@@ -297,13 +308,13 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
     <p class="subh">Receba esses presentes para potencializar a sua hora de oração.</p>
     <div class="bonus">
       <div class="item">
-        <figure><img src="assets/mapa-bolso.webp" alt="Bônus 1: Mapa de bolso para o celular — os 10 momentos numa única página" width="1241" height="1754" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/ilustracao-mapa-bolso.webp" alt="Bônus 1: Mapa de bolso para o celular — ilustração em aquarela" width="720" height="960" loading="lazy" decoding="async"></figure>
         <span class="tag">Bônus 1</span>
         <h3>Mapa de bolso para o celular</h3>
         <p>Os 10 momentos numa única página, para abrir em 5 segundos na madrugada.</p>
       </div>
       <div class="item">
-        <figure><img src="assets/sete-noites.webp" alt="Bônus 2: 7 dias de oração da madrugada — um salmo por noite, com a oração curta" width="1241" height="1754" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/ilustracao-sete-noites.webp" alt="Bônus 2: 7 dias de oração da madrugada — ilustração em aquarela com sete cartões de noite" width="720" height="960" loading="lazy" decoding="async"></figure>
         <span class="tag">Bônus 2</span>
         <h3>7 dias de oração da madrugada</h3>
         <p>Um salmo por noite, com a oração curta, para começar hoje.</p>
@@ -334,10 +345,16 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
       <a class="cta" href="#" data-checkout>Quero o meu mapa — <span class="preco">R$ 27</span></a>
       <p class="micro">Compra 100% segura e garantia de 7 dias &nbsp;·&nbsp; Acesso imediato em PDF &nbsp;·&nbsp; Lê no celular</p>
     </div>
-    <div class="exp-block" style="text-align:center;margin-top:22px">
-      <h3 style="font-size:21px;margin-bottom:8px">🎧 Experiência de uso em 9:16 com áudio</h3>
-      <p style="margin-bottom:12px">Abra no celular, toque no que você está sentindo e ouça o salmo certo para a hora difícil — os 10 momentos, os 3 passos e a oração de 1 minuto, tudo guiado por voz.</p>
-      <a class="cta-sec" href="experiencia/">Abrir a experiência →</a>
+    <div class="demo" id="demonstracao">
+      <h3>🎧 Demonstração — veja como funciona</h3>
+      <p>Antes de comprar, veja o produto funcionando no celular: toque no que você está sentindo e ouça o salmo certo para a hora difícil — os 10 momentos, os 3 passos e a oração de 1 minuto, tudo guiado por voz.</p>
+      <div class="passos">
+        <div><strong>1</strong>Toque no que você está sentindo</div>
+        <div><strong>2</strong>Ouça o salmo certo, guiado por voz</div>
+        <div><strong>3</strong>Leia o salmo e ore em 1 minuto</div>
+      </div>
+      <a class="cta" href="experiencia/">Abrir a demonstração →</a>
+      <p class="micro">Em 9:16, com áudio · Os 10 momentos · Grátis para ver</p>
     </div>
   </div>
 </section>
