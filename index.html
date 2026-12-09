@@ -25,7 +25,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
   .hero{background:linear-gradient(180deg,#fbf6ea 0%,#f3ead2 100%);text-align:center;padding:38px 0 30px}
   .hero h1{font-size:34px;margin:0 0 16px}
   .hero .sub{font-size:18px;color:#5b4c36;max-width:600px;margin:0 auto 24px}
-  .hero figure{margin:26px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(43,32,19,.18)}
+  .hero figure{margin:0 auto 20px;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(43,32,19,.18)}
   /* Carrossel de previews */
   .deslize{font-size:14px;color:#8a6d2f;font-weight:700;letter-spacing:.04em;margin:28px 0 12px}
   .carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;scrollbar-width:thin}
@@ -104,7 +104,6 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
   .fecho{background:linear-gradient(180deg,#f3ead2,#fbf6ea);text-align:center}
   .fecho p.lead{font-family:Georgia,serif;font-size:24px;color:#2b2013;margin-bottom:22px}
   /* Demonstração */
-  .demo-link{display:block;text-align:center;margin-top:12px;color:#8a6d2f;font-weight:700;text-decoration:none;font-size:16px}
   .demo{background:#fffdf7;color:#2f2519;border:2px solid #8a6d2f;border-radius:14px;padding:26px 22px;margin-top:22px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.28)}
   .demo h3{font-size:22px;margin-bottom:8px}
   .demo p{color:#5b4c36;margin-bottom:14px}
@@ -112,6 +111,8 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
   .demo .passos div{background:#f7f1e3;border:1px solid #e3d5b8;border-radius:10px;padding:12px 14px;font-size:15px}
   .demo .passos strong{display:inline-block;background:#8a6d2f;color:#fdf8ec;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;margin-right:8px;font-size:15px}
   .demo .micro{margin-top:12px}
+  .demo-phone{max-width:430px;margin:0 auto 18px;border-radius:28px;overflow:hidden;box-shadow:0 16px 40px rgba(43,32,19,.30);border:6px solid #2b2013;background:#1c1710}
+  .demo-phone iframe{width:100%;height:780px;border:0;display:block}
   /* Rodapé */
   footer{background:#2b2013;color:#b3a488;font-size:13px;text-align:center;padding:28px 20px;line-height:1.7}
   footer strong{color:#e9dcc0}
@@ -134,12 +135,12 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
 <header class="hero">
   <div class="wrap">
     <h1>Na hora que a ansiedade apertar, você já sabe qual salmo ler.</h1>
-    <p class="sub">Um mapa visual com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. Você abre, lê em 2 minutos e não precisa procurar no meio dos 150.</p>
-    <a class="cta" href="#" data-checkout>Quero o meu mapa — <span class="preco">R$ 27</span></a>
-    <p class="micro">Acesso imediato em PDF &nbsp;·&nbsp; Para ler no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
     <figure>
       <img src="assets/primeira-dobra.webp" alt="Mockup do Mapa Visual dos Salmos para Momentos Difíceis — livro aberto com a capa e a amostra do mapa visual. Ansiedade → Salmo 23, Medo → Salmo 91, Insônia → Salmo 4." width="2048" height="1152" fetchpriority="high" loading="eager">
     </figure>
+    <p class="sub">Um mapa visual com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. Você abre, lê em 2 minutos e não precisa procurar no meio dos 150.</p>
+    <a class="cta" href="#" data-checkout>Quero o meu mapa — <span class="preco">R$ 27</span></a>
+    <p class="micro">Acesso imediato em PDF &nbsp;·&nbsp; Para ler no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
     <p class="deslize">← Deslize para ver →</p>
     <div class="carrossel">
       <figure>
@@ -168,9 +169,27 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
       </figure>
     </div>
     <a class="cta-sec" href="#caminho">Ver como funciona ↓</a>
-    <a class="demo-link" href="#demonstracao">🎧 Ou veja a demonstração com áudio →</a>
   </div>
 </header>
+
+<!-- DEMONSTRAÇÃO EMBUTIDA — sem sair da página -->
+<section id="demonstracao" style="background:#fffdf7">
+  <div class="wrap">
+    <div class="demo">
+      <h3>🎧 Demonstração — veja como funciona</h3>
+      <p>Antes de comprar, veja o produto funcionando no celular: toque no que você está sentindo e ouça o salmo certo para a hora difícil — os 10 momentos, os 3 passos e a oração de 1 minuto, tudo guiado por voz.</p>
+      <div class="demo-phone">
+        <iframe src="experiencia/" title="Demonstração do Mapa Visual dos Salmos — toque no que você está sentindo e ouça o salmo certo" loading="lazy"></iframe>
+      </div>
+      <div class="passos">
+        <div><strong>1</strong>Toque no que você está sentindo</div>
+        <div><strong>2</strong>Ouça o salmo certo, guiado por voz</div>
+        <div><strong>3</strong>Leia o salmo e ore em 1 minuto</div>
+      </div>
+      <p class="micro">Acesso imediato em PDF &nbsp;·&nbsp; Para ler no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
+    </div>
+  </div>
+</section>
 
 <!-- SEÇÃO 2 — A DOR, NA HORA EXATA -->
 <section class="dor">
@@ -344,17 +363,6 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
       </ul>
       <a class="cta" href="#" data-checkout>Quero o meu mapa — <span class="preco">R$ 27</span></a>
       <p class="micro">Compra 100% segura e garantia de 7 dias &nbsp;·&nbsp; Acesso imediato em PDF &nbsp;·&nbsp; Lê no celular</p>
-    </div>
-    <div class="demo" id="demonstracao">
-      <h3>🎧 Demonstração — veja como funciona</h3>
-      <p>Antes de comprar, veja o produto funcionando no celular: toque no que você está sentindo e ouça o salmo certo para a hora difícil — os 10 momentos, os 3 passos e a oração de 1 minuto, tudo guiado por voz.</p>
-      <div class="passos">
-        <div><strong>1</strong>Toque no que você está sentindo</div>
-        <div><strong>2</strong>Ouça o salmo certo, guiado por voz</div>
-        <div><strong>3</strong>Leia o salmo e ore em 1 minuto</div>
-      </div>
-      <a class="cta" href="experiencia/">Abrir a demonstração →</a>
-      <p class="micro">Em 9:16, com áudio · Os 10 momentos · Grátis para ver</p>
     </div>
   </div>
 </section>
