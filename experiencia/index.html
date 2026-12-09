@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Experiência de uso do Mapa Visual dos Salmos para Momentos Difíceis — 10 mapas, 10 momentos, 1 salmo para cada hora difícil, com áudio.">
-<title>Mapa Visual dos Salmos — Experiência de uso</title>
+<meta name="description" content="Salmo para seu dia — a experiência do Mapa Visual dos Salmos para Momentos Difíceis: 10 histórias com áudio, 10 momentos, 1 salmo para cada hora difícil.">
+<title>Salmo para seu dia — Mapa Visual dos Salmos</title>
 <style>
   :root{
     --creme:#fbf6ec; --creme2:#f5ecdb; --dourado:#b98a2f; --dourado-claro:#d4af5a;
@@ -124,6 +124,12 @@
   /* ---------- fechamento ---------- */
   .fechamento-ico{font-size:52px; text-align:center; margin:8px 0 2px}
   .disclaimer{font-size:12.5px; line-height:1.5; color:#a08b74; text-align:center; margin-top:12px}
+  /* ---------- história ---------- */
+  .app-sub{text-align:center; font-size:13px; color:#a08b74; margin-top:6px}
+  .historia-verso{font-family:Georgia,serif; font-style:italic; text-align:center; font-size:17px; line-height:1.5; color:var(--marrom); background:#f7ecd4; border-radius:12px; padding:12px 14px; margin-top:12px}
+  .historia-txt{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--branco); border-radius:16px; padding:18px 16px; margin-top:12px; box-shadow:var(--sombra); font-size:16.5px; line-height:1.65; color:var(--texto)}
+  .historia-txt p{margin-bottom:12px}
+  .historia-txt p:last-child{margin-bottom:0}
   /* ---------- lightbox ---------- */
   .lightbox{
     position:absolute; inset:0; z-index:50; display:none; background:rgba(23,17,12,.94);
@@ -141,10 +147,11 @@
 
   <!-- TELA 0 · ABERTURA -->
   <section class="screen active" data-audio="audio/audio-01-boas-vindas.mp3" data-title="Abertura">
-    <p class="kicker">Mapa Visual dos Salmos</p>
+    <p class="kicker">Salmo para seu dia</p>
     <h1>Na hora difícil,<br>você já sabe<br><span class="gold">qual salmo ler.</span></h1>
     <div class="cover-wrap"><img src="assets/capa.webp" alt="Capa do Mapa Visual dos Salmos para Momentos Difíceis" fetchpriority="high"></div>
     <p class="chips-line">10 MAPAS &bull; 10 MOMENTOS &bull; 1 SALMO PARA CADA HORA DIFÍCIL</p>
+    <p class="app-sub">A experiência do Mapa Visual dos Salmos para Momentos Difíceis</p>
     <button class="audio-btn" data-audio="audio/audio-01-boas-vindas.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir as boas-vindas</span></button>
     <div style="height:12px"></div>
     <button class="cta" data-go="1">Começar a usar</button>
@@ -165,7 +172,7 @@
         <img id="res-img" src="" alt="Preview do mapa">
         <p id="res-desc"></p>
       </div>
-      <button class="cta" data-go="3">Ver o mapa</button>
+      <button class="cta" data-go="2">Ler a história &rarr;</button>
     </div>
     <button class="trocar" id="trocar" type="button">&larr; Escolher outro momento</button>
     <div class="spacer"></div>
@@ -173,7 +180,19 @@
     <p class="hint" id="hint-seletor">Escolha um momento acima</p>
   </section>
 
-  <!-- TELA 2 · PASSO 1 -->
+  <!-- TELA 2 · HISTÓRIA DO MOMENTO -->
+  <section class="screen" data-title="História">
+    <p class="kicker" id="hist-kicker">História do momento</p>
+    <h2>Uma história para<br>este momento</h2>
+    <p class="historia-verso" id="hist-verso"></p>
+    <div class="historia-txt" id="hist-texto"></div>
+    <button class="audio-btn" id="hist-audio" data-audio=""><span class="ic">&#9654;</span><span class="lbl">Ouvir a história</span></button>
+    <div style="height:12px"></div>
+    <button class="cta" id="hist-cta" data-go="3">Continuar: ver o mapa &rarr;</button>
+    <p class="hint">Toque à direita para avançar &bull; à esquerda para voltar</p>
+  </section>
+
+  <!-- TELA 3 · PASSO 1 -->
   <section class="screen" data-audio="audio/audio-03-passo1.mp3" data-title="Passo 1">
     <p class="kicker">Como usar &bull; 3 passos, 2 minutos</p>
     <div class="passo-num">1</div>
@@ -184,7 +203,7 @@
     <p class="hint">Passo 1 de 3 &bull; toque à direita para continuar</p>
   </section>
 
-  <!-- TELA 3 · PASSO 2 -->
+  <!-- TELA 4 · PASSO 2 -->
   <section class="screen" data-audio="audio/audio-04-passo2.mp3" data-title="Passo 2">
     <p class="kicker">Como usar &bull; 3 passos, 2 minutos</p>
     <div class="passo-num">2</div>
@@ -196,7 +215,7 @@
     <p class="hint">Toque na imagem para ampliar &bull; Passo 2 de 3</p>
   </section>
 
-  <!-- TELA 4 · PASSO 3 -->
+  <!-- TELA 5 · PASSO 3 -->
   <section class="screen" data-audio="audio/audio-05-verso23.mp3" data-title="Passo 3">
     <p class="kicker">Como usar &bull; 3 passos, 2 minutos</p>
     <div class="passo-num">3</div>
@@ -211,7 +230,7 @@
     <p class="hint">Passo 3 de 3 &bull; toque à direita para a oração</p>
   </section>
 
-  <!-- TELA 5 · PASSO 4 -->
+  <!-- TELA 6 · PASSO 4 -->
   <section class="screen" data-audio="audio/audio-06-oracao23.mp3" data-title="Passo 4">
     <p class="kicker">Termine com a oração</p>
     <div class="passo-num">4</div>
@@ -225,7 +244,7 @@
     <p class="hint">Toque à direita para ver os bônus</p>
   </section>
 
-  <!-- TELA 6 · BÔNUS -->
+  <!-- TELA 7 · BÔNUS -->
   <section class="screen" data-audio="audio/audio-07-bonus.mp3" data-title="Bônus">
     <p class="kicker">Você ainda leva 2 bônus</p>
     <h2>Para usar todo dia</h2>
@@ -243,7 +262,7 @@
     <p class="hint">Toque nas imagens para ampliar</p>
   </section>
 
-  <!-- TELA 7 · FECHAMENTO -->
+  <!-- TELA 8 · FECHAMENTO -->
   <section class="screen" data-audio="audio/audio-08-fechamento.mp3" data-title="Fechamento">
     <p class="kicker">O mapa é seu</p>
     <div class="fechamento-ico">&#10022;</div>
@@ -253,7 +272,7 @@
     <button class="audio-btn" data-audio="audio/audio-08-fechamento.mp3"><span class="ic">&#9654;</span><span class="lbl">Ouvir o encerramento</span></button>
     <div style="height:12px"></div>
     <button class="cta" data-go="0">Voltar ao início</button>
-    <p class="disclaimer">Um devocional de apoio para a hora difícil — não substitui acompanhamento médico ou psicológico. Textos bíblicos: Almeida Revista e Corrigida (ARC).</p>
+    <p class="disclaimer">Um devocional de apoio para a hora difícil — não substitui acompanhamento médico ou psicológico. Textos bíblicos: Almeida Revista e Corrigida (ARC). Música de fundo das histórias: &ldquo;Meditation Impromptu&rdquo;, de Kevin MacLeod (CC-BY).</p>
   </section>
 
   <div class="lightbox" id="lightbox"><span>&times;</span><img id="lightbox-img" src="" alt="Imagem ampliada"></div>
@@ -265,16 +284,16 @@
   "use strict";
   /* Dados reais do PDF — índice pág. 2 (nada inventado) */
   var MOMENTOS = [
-    {m:"Ansiedade", salmo:23, ref:"Salmo 23:1", verso:"\u201CO Senhor \u00E9 o meu pastor; nada me faltar\u00E1.\u201D", img:"assets/mapa-salmo-23.webp", desc:"Mapa 1 de 10 — o salmo completo, o vers\u00EDculo-chave em destaque e a ora\u00E7\u00E3o de 1 minuto."},
-    {m:"Medo", salmo:91, ref:"Salmo 91:1", verso:"\u201CAquele que habita no esconderijo do Alt\u00EDssimo, \u00E0 sombra do Onipotente descansar\u00E1.\u201D", img:"assets/mapa-salmo-91.webp", desc:"Mapa 2 de 10 — o salmo do esconderijo: ref\u00FAgio e fortaleza."},
-    {m:"Ins\u00F4nia", salmo:4, ref:"Salmo 4:8", verso:"\u201CEm paz tamb\u00E9m me deitarei e dormirei, porque s\u00F3 tu, Senhor, me fazes habitar em seguran\u00E7a.\u201D", img:"assets/mapa-salmo-04.webp", desc:"Mapa 3 de 10 — um salmo de noite, para a hora de deitar."},
-    {m:"Tristeza", salmo:42, ref:"Salmo 42:11", verso:"\u201CPor que est\u00E1s abatida, \u00F3 minha alma, e por que te perturbas dentro de mim? Espera em Deus, pois ainda o louvarei. Ele \u00E9 a salva\u00E7\u00E3o da minha face e o meu Deus.\u201D", img:"assets/mapa-salmo-42.webp", desc:"Mapa 4 de 10 — o refr\u00E3o para repetir at\u00E9 a esperan\u00E7a pegar."},
-    {m:"Luto", salmo:34, ref:"Salmo 34:18", verso:"\u201CPerto est\u00E1 o Senhor dos que t\u00EAm o cora\u00E7\u00E3o quebrantado e salva os contritos de esp\u00EDrito.\u201D", img:"assets/mapa-salmo-34.webp", desc:"Mapa 5 de 10 — n\u00E3o \u00E9 salmo de explica\u00E7\u00F5es, \u00E9 de proximidade."},
-    {m:"Ang\u00FAstia", salmo:46, ref:"Salmo 46:1", verso:"\u201CDeus \u00E9 o nosso ref\u00FAgio e fortaleza, socorro bem-presente na ang\u00FAstia.\u201D", img:"assets/mapa-salmo-46.webp", desc:"Mapa 6 de 10 — bem-presente: n\u00E3o distante, n\u00E3o atrasado."},
-    {m:"Des\u00E2nimo", salmo:27, ref:"Salmo 27:1", verso:"\u201CO Senhor \u00E9 a minha luz e a minha salva\u00E7\u00E3o; a quem temerei? O Senhor \u00E9 a for\u00E7a da minha vida; de quem me recearei?\u201D", img:"assets/mapa-salmo-27.webp", desc:"Mapa 7 de 10 — um pedido, uma espera, um cora\u00E7\u00E3o fortalecido."},
-    {m:"Culpa e arrependimento", salmo:51, ref:"Salmo 51:10", verso:"\u201CCria em mim, \u00F3 Deus, um cora\u00E7\u00E3o puro e renova em mim um esp\u00EDrito reto.\u201D", img:"assets/mapa-salmo-51.webp", desc:"Mapa 8 de 10 — a culpa que vira recome\u00E7o."},
-    {m:"Solid\u00E3o", salmo:139, ref:"Salmo 139:7", verso:"\u201CPara onde me irei do teu Esp\u00EDrito ou para onde fugirei da tua face?\u201D", img:"assets/mapa-salmo-139.webp", desc:"Mapa 9 de 10 — voc\u00EA nunca esteve s\u00F3."},
-    {m:"Preocupa\u00E7\u00E3o com o futuro", salmo:37, ref:"Salmo 37:5", verso:"\u201CEntrega o teu caminho ao Senhor; confia nele, e ele tudo far\u00E1.\u201D", img:"assets/mapa-salmo-37.webp", desc:"Mapa 10 de 10 — entrega, confia, descansa."}
+    {m:"Ansiedade", salmo:23, ref:"Salmo 23:1", verso:"\u201CO Senhor \u00E9 o meu pastor; nada me faltar\u00E1.\u201D", img:"assets/mapa-salmo-23.webp", desc:"Mapa 1 de 10 — o salmo completo, o vers\u00EDculo-chave em destaque e a ora\u00E7\u00E3o de 1 minuto.", historia:"Davi conhecia o medo de perto. Antes de ser rei, ele era pastor — e pastor não dorme tranquilo quando o rebanho está no vale. Ele sabia o que era contar as ovelhas na escuridão e ouvir cada barulho da noite. Foi ali, entre o pasto e o vale da sombra, que ele escreveu: \"O Senhor é o meu pastor; nada me faltará\", Salmo 23, versículo 1. Davi não disse que o vale sumiria. Ele disse quem caminha com ele no vale. A ansiedade quer que você carregue tudo sozinho, como se o amanhã dependesse só de você. O salmo troca o peso de lugar: há um Pastor, e você é ovelha cuidada. Quando a cabeça acelerar, leia devagar: pasto verde, água tranquila, mesa preparada. Respire. Nada te falta — não porque tudo se resolveu, mas porque Ele está contigo.", audioHistoria:"audio/historia-01-ansiedade.mp3"},
+    {m:"Medo", salmo:91, ref:"Salmo 91:1", verso:"\u201CAquele que habita no esconderijo do Alt\u00EDssimo, \u00E0 sombra do Onipotente descansar\u00E1.\u201D", img:"assets/mapa-salmo-91.webp", desc:"Mapa 2 de 10 — o salmo do esconderijo: ref\u00FAgio e fortaleza.", historia:"O medo tem uma pergunta que não cala: e se acontecer o pior? O Salmo 91 não responde discutindo probabilidades. Ele abre uma porta: \"Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará\", Salmo 91, versículo 1. Habitar — não visitar, não passar correndo. É morar. A imagem que o salmo guarda é a das asas: \"Ele te cobrirá com as suas penas, e debaixo das suas asas estarás seguro\". Um passarinho no ninho não entende a tempestade lá fora, mas conhece o calor de quem o cobre. O medo pode bater à porta, mas há um esconderijo com o seu nome. Hoje, em vez de imaginar o pior, imagine as asas. Você não precisa ser forte o bastante para o medo. Precisa só se esconder no lugar certo — e descansar.", audioHistoria:"audio/historia-02-medo.mp3"},
+    {m:"Ins\u00F4nia", salmo:4, ref:"Salmo 4:8", verso:"\u201CEm paz tamb\u00E9m me deitarei e dormirei, porque s\u00F3 tu, Senhor, me fazes habitar em seguran\u00E7a.\u201D", img:"assets/mapa-salmo-04.webp", desc:"Mapa 3 de 10 — um salmo de noite, para a hora de deitar.", historia:"Davi escreveu o Salmo 4 para a hora de deitar. Ele começa o salmo clamando, angustiado, e termina dormindo em paz. O que mudou no meio do caminho? Ele aquietou o coração na cama, falou consigo mesmo em silêncio e confiou. \"Em paz também me deitarei e dormirei, porque só tu, Senhor, me fazes habitar em segurança\", Salmo 4, versículo 8. A noite amplia tudo: o problema cresce, o amanhã pesa, a cabeça não desliga. Mas o salmo ensina que o descanso não vem quando tudo se resolve — vem quando você entrega. Você não precisa resolver a vida às três da manhã. Feche os olhos, entregue a noite nas mãos de Deus e leia o versículo como quem apaga a luz. Ele vela enquanto você dorme. Em paz, você pode deitar. E dormir.", audioHistoria:"audio/historia-03-insonia.mp3"},
+    {m:"Tristeza", salmo:42, ref:"Salmo 42:11", verso:"\u201CPor que est\u00E1s abatida, \u00F3 minha alma, e por que te perturbas dentro de mim? Espera em Deus, pois ainda o louvarei. Ele \u00E9 a salva\u00E7\u00E3o da minha face e o meu Deus.\u201D", img:"assets/mapa-salmo-42.webp", desc:"Mapa 4 de 10 — o refr\u00E3o para repetir at\u00E9 a esperan\u00E7a pegar.", historia:"Há dias em que a alma fica como terra seca: \"Como o cervo brama pelas correntes das águas, assim suspira a minha alma por ti, ó Deus\". O salmista não esconde as lágrimas — elas foram mantimento de dia e de noite. E no meio da tristeza ele faz algo curioso: ele conversa com a própria alma. \"Por que estás abatida, ó minha alma, e por que te perturbas dentro de mim? Espera em Deus, pois ainda o louvarei\", Salmo 42, versículo 11. O refrão se repete duas vezes, como quem ensina o coração a lembrar. Tristeza não é falta de fé. É o lugar onde a esperança é repetida até pegar. Hoje, não brigue com a sua tristeza: fale com ela. Diga à sua alma o que ela esqueceu — que Deus ainda está aí, e que ainda haverá louvor. Espere. Um dia de cada vez.", audioHistoria:"audio/historia-04-tristeza.mp3"},
+    {m:"Luto", salmo:34, ref:"Salmo 34:18", verso:"\u201CPerto est\u00E1 o Senhor dos que t\u00EAm o cora\u00E7\u00E3o quebrantado e salva os contritos de esp\u00EDrito.\u201D", img:"assets/mapa-salmo-34.webp", desc:"Mapa 5 de 10 — n\u00E3o \u00E9 salmo de explica\u00E7\u00F5es, \u00E9 de proximidade.", historia:"No luto não há pressa, nem resposta pronta, nem palavra que conserte o que se quebrou. O Salmo 34 não tenta explicar a dor — ele diz onde Deus está quando ela chega: \"Perto está o Senhor dos que têm o coração quebrantado e salva os contritos de espírito\", Salmo 34, versículo 18. Perto. Não distante, não observando de longe. Perto de quem está quebrado por dentro. Davi escreveu esse salmo depois de um livramento, mas o versículo que ficou foi o da proximidade: Deus não pede que você se recomponha para chegar perto dele. Ele chega perto de você assim, quebrado. Se hoje você não tem palavras, entregue o silêncio. O Senhor recebe a dor sem exigir explicações — e guarda o seu espírito abatido. Fique ali, no versículo 18, o tempo que precisar. Ele está perto.", audioHistoria:"audio/historia-05-luto.mp3"},
+    {m:"Ang\u00FAstia", salmo:46, ref:"Salmo 46:1", verso:"\u201CDeus \u00E9 o nosso ref\u00FAgio e fortaleza, socorro bem-presente na ang\u00FAstia.\u201D", img:"assets/mapa-salmo-46.webp", desc:"Mapa 6 de 10 — bem-presente: n\u00E3o distante, n\u00E3o atrasado.", historia:"O Salmo 46 começa com a frase mais firme da Bíblia sobre a angústia: \"Deus é o nosso refúgio e fortaleza, socorro bem-presente na angústia\", Salmo 46, versículo 1. Bem-presente — não distante, não atrasado. O salmo imagina a terra se mudando, os montes caindo no mar, as águas rugindo. E no meio do caos, um rio que alegra a cidade de Deus. A angústia faz tudo parecer urgente, como se o mundo fosse desabar agora. Mas o convite do salmo é o contrário da pressa: \"Aquietai-vos e sabei que eu sou Deus\". Você não precisa segurar o mundo hoje. Há um refúgio, há uma fortaleza, há um socorro que já está presente. Pare um minuto. Respire. Aquiete-se. No meio do rugido das águas, há um rio calmo — e Deus está no meio dele.", audioHistoria:"audio/historia-06-angustia.mp3"},
+    {m:"Des\u00E2nimo", salmo:27, ref:"Salmo 27:1", verso:"\u201CO Senhor \u00E9 a minha luz e a minha salva\u00E7\u00E3o; a quem temerei? O Senhor \u00E9 a for\u00E7a da minha vida; de quem me recearei?\u201D", img:"assets/mapa-salmo-27.webp", desc:"Mapa 7 de 10 — um pedido, uma espera, um cora\u00E7\u00E3o fortalecido.", historia:"Davi começa o Salmo 27 declarando: \"O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?\", Salmo 27, versículo 1. Mas ele não termina declarando — ele termina esperando: \"Espera no Senhor, anima-te, e ele fortalecerá o teu coração\". Entre a declaração e a espera, há um pedido só: morar na casa do Senhor e contemplar a sua formosura. O desânimo nos faz querer resolver tudo de uma vez — e, como não conseguimos, desistimos de tudo. O salmo ensina o contrário: uma coisa por vez. Um pedido. Uma espera. Um coração fortalecido. Hoje, não tente recuperar todas as forças de uma vez. Peça só o que importa, espere no Senhor e deixe que ele fortaleça o seu coração. A luz ainda está acesa — e ela é o Senhor.", audioHistoria:"audio/historia-07-desanimo.mp3"},
+    {m:"Culpa e arrependimento", salmo:51, ref:"Salmo 51:10", verso:"\u201CCria em mim, \u00F3 Deus, um cora\u00E7\u00E3o puro e renova em mim um esp\u00EDrito reto.\u201D", img:"assets/mapa-salmo-51.webp", desc:"Mapa 8 de 10 — a culpa que vira recome\u00E7o.", historia:"O Salmo 51 nasceu do maior erro de Davi. Ele não minimiza o que fez — \"contra ti, contra ti somente pequei\" — mas também não fica parado nele. Ele pede misericórdia, e faz o pedido mais honesto da Bíblia: \"Cria em mim, ó Deus, um coração puro e renova em mim um espírito reto\", Salmo 51, versículo 10. Cria — não conserta, não remenda. Cria. A culpa quer te convencer de que o erro é o fim da história, de que você está condenado a carregar aquilo para sempre. Mas em Deus a culpa tem outro destino: ela vira recomeço. O coração quebrantado e contrito, diz o salmo, Deus não despreza. Hoje, leve a ele o que você fez — sem disfarce, sem desculpa — e peça o que Davi pediu: um coração novo. A misericórdia dele é maior que o seu erro. E o recomeço começa com uma oração.", audioHistoria:"audio/historia-08-culpa.mp3"},
+    {m:"Solid\u00E3o", salmo:139, ref:"Salmo 139:7", verso:"\u201CPara onde me irei do teu Esp\u00EDrito ou para onde fugirei da tua face?\u201D", img:"assets/mapa-salmo-139.webp", desc:"Mapa 9 de 10 — voc\u00EA nunca esteve s\u00F3.", historia:"A solidão tem uma mentira que soa como verdade: ninguém vê você, ninguém conhece você, você está só. O Salmo 139 responde com a verdade mais íntima da Bíblia: \"Para onde me irei do teu Espírito ou para onde fugirei da tua face?\", Salmo 139, versículo 7. Para lugar nenhum — porque Deus já está lá. Se você subir ao céu, ele está. Se descer ao mais profundo, ele está. Se voar até os confins do mar, a mão dele guia você. Antes de você dizer uma palavra, ele já conhece. Antes de você chegar, ele já cercou o caminho. O salmo termina com um convite corajoso: \"Sonda-me, ó Deus, e conhece o meu coração\". Deixar-se conhecer é o começo de não se sentir só. Hoje, não fuja da presença dele: entre nela. Você nunca esteve só — só ainda não tinha percebido quem caminhava ao seu lado.", audioHistoria:"audio/historia-09-solidao.mp3"},
+    {m:"Preocupa\u00E7\u00E3o com o futuro", salmo:37, ref:"Salmo 37:5", verso:"\u201CEntrega o teu caminho ao Senhor; confia nele, e ele tudo far\u00E1.\u201D", img:"assets/mapa-salmo-37.webp", desc:"Mapa 10 de 10 — entrega, confia, descansa.", historia:"O Salmo 37 é para quem tenta resolver o amanhã hoje — e se esgota no processo. A primeira ordem dele é soltar: não se indignar, não ter inveja de quem parece prosperar no caminho errado. E então vêm os três verbos que carregam o salmo inteiro: \"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará\", Salmo 37, versículo 5. Entregar não é desistir — é trocar o controle pelo cuidado. \"Descansa no Senhor e espera nele\", diz o salmo. O futuro não se resolve na pressa; ele se entrega, dia a dia, nas mãos de quem já conhece os seus dias. Hoje, pegue a preocupação que você carrega desde que acordou e entregue: o caminho, o amanhã, o que você não controla. Confie. Descanse. Ele tudo fará — no tempo dele, do jeito dele. E o futuro de quem confia será de paz.", audioHistoria:"audio/historia-10-preocupacao.mp3"}
   ];
 
   var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
@@ -305,7 +324,7 @@
     document.getElementById("result").classList.add("show");
     chipsBox.classList.add("hidden");
     document.getElementById("trocar").classList.add("show");
-    document.getElementById("hint-seletor").textContent = "Toque em Ver o mapa para abrir o passo 2";
+    document.getElementById("hint-seletor").textContent = "Toque em Ler a história para ouvir a história do momento";
     var nota = document.getElementById("nota-momento");
     nota.style.display = "block";
     nota.textContent = "Voc\u00EA escolheu " + selected.m + " \u2014 Salmo " + selected.salmo + ". Aqui, o exemplo \u00E9 o Salmo 23. O seu mapa funciona do mesmo jeito.";
@@ -320,6 +339,34 @@
     Array.prototype.forEach.call(chipsBox.children, function(c){ c.classList.remove("sel"); });
   });
 
+  /* História do momento selecionado */
+  function renderStory(){
+    var k = document.getElementById("hist-kicker"),
+        v = document.getElementById("hist-verso"),
+        h = document.getElementById("hist-texto"),
+        btn = document.getElementById("hist-audio"),
+        cta = document.getElementById("hist-cta");
+    if (!selected){
+      k.textContent = "História do momento";
+      v.textContent = "";
+      h.innerHTML = "<p>Volte ao seletor e toque no que você está sentindo agora — cada momento tem a sua história, com o versículo-chave e uma narração calma com piano suave.</p>";
+      btn.style.display = "none";
+      cta.textContent = "\u2190 Escolher o momento";
+      cta.setAttribute("data-go", "1");
+      return;
+    }
+    k.textContent = "História \u2022 " + selected.m + " \u2014 Salmo " + selected.salmo;
+    v.textContent = selected.ref + " — " + selected.verso;
+    var frases = selected.historia.match(/[^.!?]+[.!?]+["\u201D]?/g) || [selected.historia];
+    var paras = [];
+    for (var i = 0; i < frases.length; i += 2){ paras.push(frases.slice(i, i + 2).join(" ")); }
+    h.innerHTML = paras.map(function(p){ return "<p>" + p + "</p>"; }).join("");
+    btn.style.display = "flex";
+    btn.setAttribute("data-audio", selected.audioHistoria);
+    cta.textContent = "Continuar: ver o mapa \u2192";
+    cta.setAttribute("data-go", "3");
+  }
+
   /* Navegação */
   function show(n){
     n = Math.max(0, Math.min(screens.length - 1, n));
@@ -327,6 +374,7 @@
     screens[current].classList.remove("active");
     current = n;
     screens[current].classList.add("active");
+    if (current === 2) renderStory();
     bars.forEach(function(b, i){ b.classList.toggle("done", i < current); b.classList.toggle("now", i === current); });
     window.scrollTo(0, 0);
   }
@@ -340,7 +388,7 @@
   /* Toque na tela: esquerda volta, direita avança — exceto em botões, chips e imagens (que têm ação própria) */
   screens.forEach(function(sc){
     sc.addEventListener("click", function(e){
-      if (e.target.closest("button, a, img, input, .chip")) return;
+      if (e.target.closest("button, a, img, input, .chip, .historia-txt")) return;
       var r = phone.getBoundingClientRect();
       if (e.clientX - r.left < r.width * 0.28) prev(); else next();
     });
