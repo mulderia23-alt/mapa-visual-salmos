@@ -95,6 +95,20 @@
     font-size:14.5px; font-weight:600; padding:10px 6px; border-radius:14px; cursor:pointer; text-align:center;
   }
   .chip.sel{border-color:var(--dourado); background:#f7ecd4; color:var(--marrom)}
+  /* ---------- modo demo: momentos bloqueados ---------- */
+  .chip.locked{opacity:.55; cursor:not-allowed}
+  .moment-card.locked{opacity:.65; cursor:not-allowed; background:#f3ead9}
+  .moment-card.locked .badge{background:#e9ddc6; border-color:#d8c9a8; color:#a08b74}
+  .moment-card .lock-txt{display:block; font-size:12px; color:var(--dourado); font-weight:700; margin-top:4px; line-height:1.35}
+  .row-item.locked{opacity:.65; cursor:not-allowed; background:#f3ead9}
+  .row-item .lock-ic{flex:none; width:42px; height:42px; border-radius:50%; background:#e9ddc6; color:#a08b74; font-size:17px; display:flex; align-items:center; justify-content:center}
+  .toast{
+    position:absolute; left:50%; bottom:92px; transform:translateX(-50%) translateY(8px); z-index:60;
+    background:var(--marrom); color:#fff; font-size:14px; font-weight:700; padding:12px 18px;
+    border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; white-space:nowrap; max-width:92%;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
   .result{
     display:none; margin-top:10px; background:var(--branco); border:2px solid var(--dourado);
     border-radius:16px; padding:12px; box-shadow:var(--sombra);
@@ -338,12 +352,32 @@
   </nav>
 
   <div class="lightbox" id="lightbox"><span>×</span><img id="lightbox-img" src="" alt="Imagem ampliada"></div>
+  <div class="toast" id="toast">🔒 Disponível no produto completo</div>
   <audio id="player" preload="none"></audio>
 </div>
 
 <script>
 (function(){
   "use strict";
+  /* ---------- modo demo (?demo=2): só 2 momentos liberados ---------- */
+  var DEMO = new URLSearchParams(location.search).get("demo") === "2";
+  var DEMO_FREE = [0, 2]; /* 0 = Ansiedade (Salmo 23), 2 = Insônia (Salmo 4) */
+  function isFree(idx){ return !DEMO || DEMO_FREE.indexOf(idx) !== -1; }
+  var toastTimer = null;
+  function showToast(){
+    var t = document.getElementById("toast");
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  if (DEMO){
+    document.querySelector("#view-momentos .kicker").textContent = "Amostra • 2 de 10 momentos";
+    document.querySelector("#view-momentos .sub").textContent = "2 momentos liberados nesta amostra — o restante está no produto completo.";
+    document.querySelector("#view-historias .kicker").textContent = "Amostra • 2 histórias liberadas";
+    document.querySelector("#view-historias .sub").textContent = "2 histórias liberadas nesta amostra — narração calma com piano suave.";
+    document.querySelector("#view-oracao .kicker").textContent = "Amostra • 2 orações liberadas";
+    document.querySelector("#view-oracao .sub").textContent = "2 orações liberadas nesta amostra — todas com áudio.";
+  }
   var MOMENTOS = [
     {m:"Ansiedade", salmo:23, ref:"Salmo 23:1", verso:"\u201CO Senhor \u00E9 o meu pastor; nada me faltar\u00E1.\u201D", img:"assets/mapa-salmo-23.webp", desc:"Mapa 1 de 10 — o salmo completo, o vers\u00EDculo-chave em destaque e a ora\u00E7\u00E3o de 1 minuto.", historia:"Davi conhecia o medo de perto. Antes de ser rei, ele era pastor — e pastor não dorme tranquilo quando o rebanho está no vale. Ele sabia o que era contar as ovelhas na escuridão e ouvir cada barulho da noite. Foi ali, entre o pasto e o vale da sombra, que ele escreveu: \"O Senhor é o meu pastor; nada me faltará\", Salmo 23, versículo 1. Davi não disse que o vale sumiria. Ele disse quem caminha com ele no vale. A ansiedade quer que você carregue tudo sozinho, como se o amanhã dependesse só de você. O salmo troca o peso de lugar: há um Pastor, e você é ovelha cuidada. Quando a cabeça acelerar, leia devagar: pasto verde, água tranquila, mesa preparada. Respire. Nada te falta — não porque tudo se resolveu, mas porque Ele está contigo.", audioHistoria:"audio/historia-01-ansiedade.mp3", oracao:"Senhor, meu pastor, quando a ansiedade apertar, lembra-me de que nada me falta contigo. Guia-me a águas tranquilas, refrigera a minha alma e faz-me deitar em paz. Amém.", audioVerso:"audio/audio-05-verso23.mp3", audioOracao:"audio/audio-06-oracao23.mp3"},
     {m:"Medo", salmo:91, ref:"Salmo 91:1", verso:"\u201CAquele que habita no esconderijo do Alt\u00EDssimo, \u00E0 sombra do Onipotente descansar\u00E1.\u201D", img:"assets/mapa-salmo-91.webp", desc:"Mapa 2 de 10 — o salmo do esconderijo: ref\u00FAgio e fortaleza.", historia:"O medo tem uma pergunta que não cala: e se acontecer o pior? O Salmo 91 não responde discutindo probabilidades. Ele abre uma porta: \"Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará\", Salmo 91, versículo 1. Habitar — não visitar, não passar correndo. É morar. A imagem que o salmo guarda é a das asas: \"Ele te cobrirá com as suas penas, e debaixo das suas asas estarás seguro\". Um passarinho no ninho não entende a tempestade lá fora, mas conhece o calor de quem o cobre. O medo pode bater à porta, mas há um esconderijo com o seu nome. Hoje, em vez de imaginar o pior, imagine as asas. Você não precisa ser forte o bastante para o medo. Precisa só se esconder no lugar certo — e descansar.", audioHistoria:"audio/historia-02-medo.mp3", oracao:"Altíssimo, meu refúgio e fortaleza: debaixo das tuas asas eu me escondo agora. O medo pode bater à porta, mas não entra sem a tua permissão. Em ti eu confio. Amém.", audioVerso:"audio/verso-02-medo.mp3", audioOracao:"audio/oracao-02-medo.mp3"},
@@ -379,7 +413,7 @@
   /* ---------- história / versículo do dia ---------- */
   var yearStart = new Date(new Date().getFullYear(), 0, 0);
   var dayOfYear = Math.floor((new Date() - yearStart) / 86400000);
-  var todayIdx = dayOfYear % MOMENTOS.length;
+  var todayIdx = DEMO ? DEMO_FREE[dayOfYear % DEMO_FREE.length] : dayOfYear % MOMENTOS.length;
   (function(){
     var it = MOMENTOS[todayIdx];
     document.getElementById("dia-titulo").textContent = "História de hoje • " + it.m;
@@ -392,7 +426,7 @@
   /* ---------- continuar de onde parou ---------- */
   var lastIdx = null;
   try { var rawLast = localStorage.getItem(LS_LAST); if (rawLast !== null) lastIdx = parseInt(rawLast, 10); } catch(e){}
-  if (lastIdx !== null && MOMENTOS[lastIdx]){
+  if (lastIdx !== null && MOMENTOS[lastIdx] && isFree(lastIdx)){
     document.getElementById("continue-nome").textContent = MOMENTOS[lastIdx].m + " — Salmo " + MOMENTOS[lastIdx].salmo;
     document.getElementById("continue-btn").setAttribute("data-momento", lastIdx);
     document.getElementById("continue-card").style.display = "block";
@@ -402,8 +436,14 @@
   var chipsBox = document.getElementById("chips");
   MOMENTOS.forEach(function(it, idx){
     var b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = it.m;
-    b.addEventListener("click", function(e){ e.stopPropagation(); selectMoment(idx, b); });
+    b.className = "chip" + (isFree(idx) ? "" : " locked"); b.type = "button";
+    if (isFree(idx)){
+      b.textContent = it.m;
+      b.addEventListener("click", function(e){ e.stopPropagation(); selectMoment(idx, b); });
+    } else {
+      b.textContent = "🔒 " + it.m;
+      b.addEventListener("click", function(e){ e.stopPropagation(); showToast(); });
+    }
     chipsBox.appendChild(b);
   });
   function selectMoment(idx, btn){
@@ -433,9 +473,13 @@
   var grid = document.getElementById("moment-grid");
   MOMENTOS.forEach(function(it, idx){
     var c = document.createElement("button");
-    c.className = "moment-card"; c.type = "button";
+    c.className = "moment-card" + (isFree(idx) ? "" : " locked"); c.type = "button";
     c.setAttribute("data-momento", idx);
-    c.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="nm">' + it.m + '</span><span class="sl">Salmo ' + it.salmo + '</span>';
+    if (isFree(idx)){
+      c.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="nm">' + it.m + '</span><span class="sl">Salmo ' + it.salmo + '</span>';
+    } else {
+      c.innerHTML = '<span class="badge">🔒</span><span class="nm">' + it.m + '</span><span class="lock-txt">🔒 Disponível no produto completo</span>';
+    }
     grid.appendChild(c);
   });
 
@@ -444,15 +488,23 @@
   var storyList = document.getElementById("story-list");
   MOMENTOS.forEach(function(it, idx){
     var r = document.createElement("div");
-    r.className = "row-item"; r.setAttribute("data-momento", idx);
-    r.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">História • Salmo ' + it.salmo + ' • ~1 min</span></span><button class="play-mini audio-btn" type="button" data-audio="' + it.audioHistoria + '"><span class="ic">▶</span></button>';
+    r.className = "row-item" + (isFree(idx) ? "" : " locked"); r.setAttribute("data-momento", idx);
+    if (isFree(idx)){
+      r.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">História • Salmo ' + it.salmo + ' • ~1 min</span></span><button class="play-mini audio-btn" type="button" data-audio="' + it.audioHistoria + '"><span class="ic">▶</span></button>';
+    } else {
+      r.innerHTML = '<span class="badge">🔒</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">🔒 Disponível no produto completo</span></span><span class="lock-ic">🔒</span>';
+    }
     storyList.appendChild(r);
   });
   var prayerList = document.getElementById("prayer-list");
   MOMENTOS.forEach(function(it, idx){
     var r = document.createElement("div");
-    r.className = "row-item"; r.setAttribute("data-momento", idx);
-    r.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">Oração • Salmo ' + it.salmo + ' — ' + esc(it.oracao.slice(0, 42)) + '…</span></span><button class="play-mini audio-btn" type="button" data-audio="' + it.audioOracao + '"><span class="ic">▶</span></button>';
+    r.className = "row-item" + (isFree(idx) ? "" : " locked"); r.setAttribute("data-momento", idx);
+    if (isFree(idx)){
+      r.innerHTML = '<span class="badge">' + it.m.charAt(0) + '</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">Oração • Salmo ' + it.salmo + ' — ' + esc(it.oracao.slice(0, 42)) + '…</span></span><button class="play-mini audio-btn" type="button" data-audio="' + it.audioOracao + '"><span class="ic">▶</span></button>';
+    } else {
+      r.innerHTML = '<span class="badge">🔒</span><span class="tx"><span class="nm">' + it.m + '</span><span class="ds">🔒 Disponível no produto completo</span></span><span class="lock-ic">🔒</span>';
+    }
     prayerList.appendChild(r);
   });
 
@@ -481,6 +533,7 @@
     try { localStorage.setItem(LS_LAST, String(idx)); } catch(e){}
   }
   function openMoment(idx, scrollTo){
+    if (!isFree(idx)){ showToast(); return; }
     selected = MOMENTOS[idx]; selectedIdx = idx;
     renderDetail(idx);
     showView("detalhe", true);
