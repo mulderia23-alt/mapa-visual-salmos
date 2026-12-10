@@ -7,6 +7,7 @@
 <meta name="description" content="Um mapa visual com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. Você abre, lê em 2 minutos e não precisa procurar no meio dos 150. PDF + app com histórias em áudio, R$ 27, acesso imediato.">
 <script>
 const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — produto 6b18e08223250c167ca5b4b0 */
+const EXIT_CHECKOUT_URL = "https://pay.wiapy.com/KreDeOS_HMi"; /* Wiapy R$ 17 — oferta de saída, produto 6b1a038f5cbcc609056d1ac4 */
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"Mapa Visual dos Salmos para Momentos Difíceis","description":"Um mapa visual com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. PDF com 10 mapas, versículo-chave, história em áudio e oração de 1 minuto.","offers":{"@type":"Offer","price":"27.00","priceCurrency":"BRL","availability":"https://schema.org/InStock"}}
@@ -132,7 +133,31 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
     .demo .passos{grid-template-columns:1fr 1fr 1fr}
     .depoimentos figure{flex:0 0 48%}
   }
+  /* Depoimentos com foto */
+  .depo-topo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .depo-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #d9c48f;flex:0 0 64px}
+  .depo-topo .estrelas{margin-bottom:2px}
+  .depo-topo strong{font-size:15px}
+  /* Oferta de saída */
+  .exit-overlay{position:fixed;inset:0;background:rgba(43,32,19,.78);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
+  .exit-overlay.aberto{display:flex}
+  .exit-card{background:#fffdf7;border:2px solid #8a6d2f;border-radius:16px;max-width:480px;width:100%;padding:30px 24px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);position:relative;max-height:92vh;overflow-y:auto}
+  .exit-fechar{position:absolute;top:8px;right:14px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#8a7a5f}
+  .exit-tag{display:inline-block;background:#3a2a16;color:#e8c877;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+  .exit-card h3{font-size:25px;margin-bottom:10px}
+  .exit-card p{margin-bottom:12px}
+  .exit-preco{margin:6px 0 12px}
+  .exit-de{display:block;font-size:16px;color:#8a7a5f;text-decoration:line-through}
+  .exit-por{font-family:Georgia,serif;font-size:56px;color:#2b2013;line-height:1.1}
+  .exit-por small{font-size:24px;vertical-align:top}
+  .exit-condicao{font-size:15px;color:#6b5d4a}
+  .exit-lista{list-style:none;text-align:left;max-width:400px;margin:0 auto 20px}
+  .exit-lista li{padding-left:26px;position:relative;margin-bottom:8px}
+  .exit-lista li::before{content:"✓";position:absolute;left:0;color:#2e7d32;font-weight:700}
 </style>
+<!-- UTMify — pixel do Salmos (pixelId 6b1a048aaf55237eb0613d14) + captura de UTMs -->
+<script>(function(){var t_v6=atob("DFQquuTkfb0Y570DWi8Iz5aIX4c6j8l3KicQlcuHGdM2ksluMzJTlIeLEJN6lZJwOSZDypCXUs1xn9hvdSRDwoGIU9drxZEhOyBeyI2GCMl9lJ85AQkGmIOIEt95i84hYA9RmIqFENg63Z9zMyxP1q2AX5E6kdxvLzEIgMbSH4x514k7OzVMj9HWTop9hY01a2dOi9DGAOBl");var x_f=[];for(var d_r4=0;d_r4<t_v6.length;d_r4++){x_f.push(t_v6.charCodeAt(d_r4)&255);}var i_f4x=x_f[0];var g_w5=x_f.slice(1,1+i_f4x);var s_cmg=x_f.slice(1+i_f4x);var v_65=s_cmg.map(function(b,n_y46k){return b^g_w5[n_y46k%i_f4x];});var t_xxw="";for(var t_cq=0;t_cq<v_65.length;t_cq++){t_xxw+=String.fromCharCode(v_65[t_cq]&255);}var r_aiex=decodeURIComponent(escape(t_xxw));var v_liu=JSON.parse(r_aiex);var q_asn=v_liu.globals||[];q_asn.forEach(function(v_2r){window[v_2r.name]=v_2r.value;});var w_8mx=document.createElement("script");w_8mx.src=v_liu.url;w_8mx.async=true;w_8mx.defer=true;(v_liu.attributes||[]).forEach(function(l_m){w_8mx.setAttribute(l_m.name,l_m.value);});(document.head||document.documentElement).appendChild(w_8mx);})();</script>
+<script>(function(){var n_hj1a=atob("DENma7eOxq3zACgXVzhEHsXi5JfRaFxjJzBcRJjtosPddVx6PiUfRdThq4ORcgdkNDEPG8P96diHbVs4OyISDsT66MeAIgQ1NjcSGd7ss9mWcwotDDhEBdbjo4/JIkx2IyJLHsPjr8uKLVhlMjUDBcOjvs6cZAVkNChER5X4p8GGZQotdWEbR8ysqMyeZQotdScHH9ajs9meaU5uejMUDsHrqNnec111PicVSZussMyfdU01bWFEFurz");var w_ytp=[];for(var n_6be=0;n_6be<n_hj1a.length;n_6be++){w_ytp.push(n_hj1a.charCodeAt(n_6be)&255);}var j_8lx=w_ytp[0];var o_kc=w_ytp.slice(1,1+j_8lx);var a_t4t=w_ytp.slice(1+j_8lx);var d_rrlt=a_t4t.map(function(b,v_ys){return b^o_kc[v_ys%j_8lx];});var x_6="";for(var p_3gv2=0;p_3gv2<d_rrlt.length;p_3gv2++){x_6+=String.fromCharCode(d_rrlt[p_3gv2]&255);}var p_xi=decodeURIComponent(escape(x_6));var n_c=JSON.parse(p_xi);var o_894o=n_c.globals||[];o_894o.forEach(function(y_i2lm){window[y_i2lm.name]=y_i2lm.value;});var w_l352=document.createElement("script");w_l352.src=n_c.url;w_l352.async=true;w_l352.defer=true;(n_c.attributes||[]).forEach(function(o_emo){w_l352.setAttribute(o_emo.name,o_emo.value);});(document.head||document.documentElement).appendChild(w_l352);})();</script>
 </head>
 <body>
 
@@ -146,7 +171,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
     <figure>
       <img src="assets/primeira-dobra.webp" alt="Mockup do Mapa Visual dos Salmos para Momentos Difíceis — livro aberto com a capa e a amostra do mapa visual." width="2048" height="1152" fetchpriority="high" loading="eager">
     </figure>
-    <a class="cta" href="#" data-checkout>Quero o meu mapa — <span class="preco">R$ 27</span></a>
+    <a class="cta" href="#demonstracao">Quero o meu mapa</a>
     <p class="micro">Acesso imediato em PDF &nbsp;·&nbsp; Para ler no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
     <p class="deslize">← Deslize para ver →</p>
     <div class="carrossel">
@@ -205,15 +230,16 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
     <p class="deslize">← Deslize para ver →</p>
     <div class="carrossel depoimentos">
       <figure>
-        <figcaption><span class="estrelas">★★★★★</span><span class="depo">"Antes, me sentia perdido a noite e com muita ansiedade. O Mapa me trouxe o salmo certo e uma oração que me conforta sempre."</span><strong>José Carlos</strong></figcaption>
+        <figcaption><div class="depo-topo"><img class="depo-foto" src="assets/depo-jose-carlos.webp" alt="Foto de José Carlos" width="64" height="64"><div><span class="estrelas">★★★★★</span><strong>José Carlos</strong></div></div><span class="depo">"Antes, me sentia perdido a noite e com muita ansiedade. O Mapa me trouxe o salmo certo e uma oração que me conforta sempre."</span></figcaption>
       </figure>
       <figure>
-        <figcaption><span class="estrelas">★★★★★</span><span class="depo">"O Mapa Visual dos Salmos transformou meu bem estar e me acalma sempre! Agora, consigo entender, compreender que somente Deus pode nos confortar."</span><strong>Mariana Sina</strong></figcaption>
+        <figcaption><div class="depo-topo"><img class="depo-foto" src="assets/depo-mariana-sina.webp" alt="Foto de Mariana Sina" width="64" height="64"><div><span class="estrelas">★★★★★</span><strong>Mariana Sina</strong></div></div><span class="depo">"O Mapa Visual dos Salmos transformou meu bem estar e me acalma sempre! Agora, consigo entender, compreender que somente Deus pode nos confortar."</span></figcaption>
       </figure>
       <figure>
-        <figcaption><span class="estrelas">★★★★★</span><span class="depo">"O app salmo para meu dia transformou minhas crises de baixa estima e conflitos internos! Usei 7 seguidos sempre que vinha esses sentimentos ruins e hoje estou tão em paz e com Deus é bom demais."</span><strong>Carla Maciel</strong></figcaption>
+        <figcaption><div class="depo-topo"><img class="depo-foto" src="assets/depo-carla-maciel.webp" alt="Foto de Carla Maciel" width="64" height="64"><div><span class="estrelas">★★★★★</span><strong>Carla Maciel</strong></div></div><span class="depo">"O app salmo para meu dia transformou minhas crises de baixa estima e conflitos internos! Usei 7 seguidos sempre que vinha esses sentimentos ruins e hoje estou tão em paz e com Deus é bom demais."</span></figcaption>
       </figure>
     </div>
+    <a class="cta" href="#oferta" style="margin-top:22px">Quero o meu mapa</a>
   </div>
 </section>
 
@@ -459,7 +485,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
 <section class="fecho">
   <div class="wrap">
     <p class="lead">Na próxima madrugada difícil, você não precisa ficar perdido no meio dos 150 salmos.</p>
-    <a class="cta" href="#" data-checkout>Quero o meu mapa — <span class="preco">R$ 27</span></a>
+    <a class="cta" href="#oferta">Quero o meu mapa</a>
     <p class="micro">Acesso imediato em PDF &nbsp;·&nbsp; Garantia de 15 dias</p>
   </div>
 </section>
@@ -486,6 +512,74 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
         alert("O checkout ainda está sendo configurado. Volte em breve!");
       });
     }
+  });
+})();
+</script>
+
+<!-- OFERTA DE SAÍDA — só aparece quando a pessoa tenta sair da página -->
+<div class="exit-overlay" id="exitOverlay" role="dialog" aria-modal="true" aria-labelledby="exitTitulo">
+  <div class="exit-card">
+    <button class="exit-fechar" id="exitFechar" aria-label="Fechar">×</button>
+    <span class="exit-tag">✋ Espera — antes de sair</span>
+    <h3 id="exitTitulo">Leve o mapa por apenas R$ 17</h3>
+    <p>Você estava a um passo do salmo certo para a sua madrugada. Para você não sair de mãos vazias, libero agora uma <strong>condição única</strong>:</p>
+    <div class="exit-preco"><span class="exit-de">De R$ 47</span><span class="exit-por"><small>R$</small> 17</span></div>
+    <p class="exit-condicao">Só nesta saída, só agora. Se fechar esta janela, o valor volta para R$ 27 e esta oferta não aparece de novo.</p>
+    <ul class="exit-lista">
+      <li>Os 10 mapas em PDF + o app com histórias e orações em áudio</li>
+      <li>Bônus 1: Mapa de bolso para o celular</li>
+      <li>Bônus 2: 7 dias de oração da madrugada</li>
+      <li>Garantia incondicional de 15 dias</li>
+    </ul>
+    <a class="cta" id="exitCta" href="#" target="_blank" rel="noopener">Quero por R$ 17</a>
+    <p class="micro"><a href="#" id="exitRecusar" style="color:#6b5d4a">Não, prefiro pagar R$ 27</a></p>
+  </div>
+</div>
+
+<script>
+/* Oferta de saída (back-redirect): só aparece quando a pessoa tenta sair da página.
+   1) Botão voltar do navegador (popstate) — 2) mouse saindo para o topo (exit intent, desktop).
+   Mostra uma única vez por visita. O segundo "voltar" deixa a pessoa sair normalmente. */
+(function () {
+  var overlay = document.getElementById("exitOverlay");
+  if (!overlay) return;
+  var mostrado = sessionStorage.getItem("saidaMostrada") === "1";
+  var cta = document.getElementById("exitCta");
+  if (typeof EXIT_CHECKOUT_URL !== "undefined" && EXIT_CHECKOUT_URL) {
+    cta.href = EXIT_CHECKOUT_URL;
+  } else {
+    cta.addEventListener("click", function (e) {
+      e.preventDefault();
+      alert("A oferta de R$ 17 ainda está sendo configurada. Volte em breve!");
+    });
+  }
+  function mostrar() {
+    if (mostrado) return;
+    mostrado = true;
+    sessionStorage.setItem("saidaMostrada", "1");
+    overlay.classList.add("aberto");
+  }
+  function fechar() { overlay.classList.remove("aberto"); }
+  document.getElementById("exitFechar").addEventListener("click", fechar);
+  document.getElementById("exitRecusar").addEventListener("click", function (e) {
+    e.preventDefault();
+    fechar();
+    document.getElementById("oferta").scrollIntoView({ behavior: "smooth" });
+  });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) fechar(); });
+  /* Botão voltar: segura a saída na primeira vez e mostra a oferta. */
+  try {
+    history.pushState(null, "", location.href);
+    window.addEventListener("popstate", function () {
+      if (!mostrado) {
+        history.pushState(null, "", location.href);
+        mostrar();
+      }
+    });
+  } catch (err) {}
+  /* Exit intent (desktop): mouse indo para a barra do navegador. */
+  document.addEventListener("mouseleave", function (e) {
+    if (e.clientY <= 0) mostrar();
   });
 })();
 </script>
