@@ -568,11 +568,14 @@ const EXIT_CHECKOUT_URL = "https://pay.wiapy.com/KreDeOS_HMi"; /* Wiapy R$ 17 �
   });
   overlay.addEventListener("click", function (e) { if (e.target === overlay) fechar(); });
   /* Botão voltar: segura a saída na primeira vez e mostra a oferta. */
+  // 1) Botão voltar do navegador (popstate). O pushState inicial cria um estado
+  // da mesma página, então o 1o "voltar" não sai — cai aqui e mostra o modal.
+  // Dentro do handler NÃO damos outro pushState: assim o próximo "voltar"
+  // sai da página de verdade, como combinado.
   try {
     history.pushState(null, "", location.href);
     window.addEventListener("popstate", function () {
       if (!mostrado) {
-        history.pushState(null, "", location.href);
         mostrar();
       }
     });
