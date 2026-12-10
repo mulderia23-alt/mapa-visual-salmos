@@ -580,9 +580,18 @@ const EXIT_CHECKOUT_URL = "https://pay.wiapy.com/KreDeOS_HMi"; /* Wiapy R$ 17 �
       }
     });
   } catch (err) {}
-  /* Exit intent (desktop): mouse indo para a barra do navegador. */
+  /* Exit intent (desktop): mouse indo para a barra do navegador.
+     Só dispara depois de 10s na página E depois que o mouse já se moveu
+     dentro da página pelo menos uma vez — sem isso, o navegador dispara
+     mouseleave logo ao entrar (cursor ainda sobre a barra de endereços),
+     e o modal aparecia assim que a pessoa chegava. */
+  var saidaArmada = false;
+  var mouseNaPagina = false;
+  setTimeout(function () { saidaArmada = true; }, 10000);
+  document.addEventListener("mousemove", function () { mouseNaPagina = true; }, { once: true });
   document.addEventListener("mouseleave", function (e) {
-    if (e.clientY <= 0) mostrar();
+    if (!saidaArmada || !mouseNaPagina) return;
+    if (e.clientY <= 0 && !e.relatedTarget) mostrar();
   });
 })();
 </script>
