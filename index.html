@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mapa Visual dos Salmos para Momentos Difíceis — Na hora que a ansiedade apertar, você já sabe qual salmo ler</title>
-<meta name="description" content="Um mapa visual com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. Você abre, lê em 2 minutos e não precisa procurar no meio dos 150. PDF + app com histórias em áudio, R$ 27, acesso imediato.">
+<meta name="description" content="Um aplicativo simples com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. Você toca no que está sentindo, ouve o salmo e ora em 1 minuto, sem procurar no meio dos 150. R$ 27, acesso imediato.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b2013'/%3E%3Cpath d='M32 12v40M20 26h24' stroke='%23e8c877' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.utmify.com.br">
 <link rel="preconnect" href="https://tracking.utmify.com.br">
@@ -15,7 +15,7 @@ const CHECKOUT_URL = "https://pay.wiapy.com/GE9vT14x3TO"; /* Wiapy R$ 27 — pro
 const EXIT_CHECKOUT_URL = "https://pay.wiapy.com/KreDeOS_HMi"; /* Wiapy R$ 17 — oferta de saída, produto 6b1a038f5cbcc609056d1ac4 */
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Mapa Visual dos Salmos para Momentos Difíceis","description":"Um mapa visual com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. PDF com 10 mapas, versículo-chave, história em áudio e oração de 1 minuto.","offers":{"@type":"Offer","price":"27.00","priceCurrency":"BRL","availability":"https://schema.org/InStock"}}
+{"@context":"https://schema.org","@type":"Product","name":"Mapa Visual dos Salmos para Momentos Difíceis","description":"Um aplicativo simples com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. Você toca no que está sentindo, ouve o salmo e ora em 1 minuto, sem procurar no meio dos 150.","offers":{"@type":"Offer","price":"27.00","priceCurrency":"BRL","availability":"https://schema.org/InStock"}}
 </script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -30,7 +30,10 @@ const EXIT_CHECKOUT_URL = "https://pay.wiapy.com/KreDeOS_HMi"; /* Wiapy R$ 17 �
   /* Hero */
   .hero{background:linear-gradient(180deg,#fbf6ea 0%,#f3ead2 100%);text-align:center;padding:38px 0 30px}
   .hero h1{font-size:34px;margin:0 0 16px}
-  .hero .sub{font-size:18px;color:#5b4c36;max-width:600px;margin:0 auto 24px}
+  .hero .sub{font-size:20px;line-height:1.5;color:#46381f;max-width:620px;margin:0 auto 18px}
+  .hero .sub strong{color:#2b2013;background:linear-gradient(transparent 62%,#f0d48a 62%);padding:0 2px}
+  .app-destaque{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 26px;max-width:620px}
+  .app-destaque span{background:#2b2013;color:#f7ead0;font-size:14.5px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(43,32,19,.25)}
   .hero figure{margin:0 auto 20px;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(43,32,19,.18)}
   /* Carrossel de previews */
   .deslize{font-size:14px;color:#8a6d2f;font-weight:700;letter-spacing:.04em;margin:28px 0 12px}
@@ -172,12 +175,17 @@ const EXIT_CHECKOUT_URL = "https://pay.wiapy.com/KreDeOS_HMi"; /* Wiapy R$ 17 �
 <header class="hero">
   <div class="wrap">
     <h1>Na hora que a ansiedade apertar, você já sabe qual salmo ler.</h1>
-    <p class="sub">Um mapa visual com o salmo certo para cada momento difícil — ansiedade, medo, tristeza, insônia e luto. Você abre, lê em 2 minutos e não precisa procurar no meio dos 150.</p>
+    <p class="sub">Um <strong>aplicativo simples</strong> com o <strong>salmo certo</strong> para cada momento difícil — <strong>ansiedade, medo, tristeza, insônia e luto</strong>. Você <strong>toca no que está sentindo</strong>, <strong>ouve o salmo</strong> e <strong>ora em 1 minuto</strong>, sem procurar no meio dos 150.</p>
+    <div class="app-destaque" aria-label="Como o aplicativo funciona">
+      <span>📱 Aplicativo no celular</span>
+      <span>🎧 Salmo em áudio</span>
+      <span>🙏 Oração de 1 minuto</span>
+    </div>
     <figure>
       <img src="assets/primeira-dobra.webp" srcset="assets/primeira-dobra-800.webp 800w, assets/primeira-dobra.webp 2048w" sizes="(max-width: 720px) calc(100vw - 40px), 680px" alt="Mockup do Mapa Visual dos Salmos para Momentos Difíceis — livro aberto com a capa e a amostra do mapa visual." width="2048" height="1152" fetchpriority="high" loading="eager">
     </figure>
     <a class="cta" href="#demonstracao">Quero o meu mapa</a>
-    <p class="micro">Acesso imediato em PDF &nbsp;·&nbsp; Para ler no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
+    <p class="micro">Acesso imediato ao aplicativo &nbsp;·&nbsp; Direto no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
     <p class="deslize">← Deslize para ver →</p>
     <div class="carrossel">
       <figure>
@@ -223,7 +231,7 @@ const EXIT_CHECKOUT_URL = "https://pay.wiapy.com/KreDeOS_HMi"; /* Wiapy R$ 17 �
         <div><strong>2</strong>Ouça o salmo certo, guiado por voz</div>
         <div><strong>3</strong>Leia o salmo e ore em 1 minuto</div>
       </div>
-      <p class="micro">Acesso imediato em PDF &nbsp;·&nbsp; Para ler no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
+      <p class="micro">Acesso imediato ao aplicativo &nbsp;·&nbsp; Direto no celular &nbsp;·&nbsp; Sem precisar decorar nada</p>
     </div>
   </div>
 </section>
